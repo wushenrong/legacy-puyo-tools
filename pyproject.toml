@@ -1,9 +1,12 @@
 # SPDX-FileCopyrightText: 2025 Samuel Wu
 #
 # SPDX-License-Identifier: MIT-0
+#: schema https://www.schemastore.org/pyproject.json
+
 [build-system]
 build-backend = "hatchling.build"
 requires = [ "hatchling" ]
+
 
 [project]
 name = "legacy-puyo-tools"
@@ -16,164 +19,171 @@ license-files = [ "LICENSE" ]
 authors = [ { name = "Samuel Wu", email = "twopizza9621536@gmail.com" } ]
 requires-python = ">=3.12"
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
-    "Environment :: Console",
-    "Intended Audience :: Other Audience",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
+  "Development Status :: 2 - Pre-Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Other Audience",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
 
-    "Programming Language :: Python :: 3 :: Only",
-
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
-    "Topic :: File Formats",
-    "Topic :: Games/Entertainment :: Puzzle Games",
-    "Topic :: Utilities",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: File Formats",
+  "Topic :: Games/Entertainment :: Puzzle Games",
+  "Topic :: Utilities",
 ]
 dependencies = [
-    "attrs>=25.3",
-    "bidict>=0.23.1",
-    "click>=8.2.1",
-    "cloup>=3.0.7",
-    "lxml>=6",
-    "numpy>=2.0.2",
-    "pillow>=12",
+  "attrs>=26",
+  "bidict>=0.24",
+  "click>=8.5",
+  "cloup>=4.1",
+  "lxml>=6",
+  "numpy>=2.5",
+  "pillow>=12",
 ]
-urls.Changelog = "https://github.com/wushenrong/legacy-puyo-tools/blob/main/CHANGELOG.md"
-urls.Homepage = "https://wushenrong.github.io/legacy-puyo-tools/"
-urls.Issues = "https://github.com/wushenrong/legacy-puyo-tools/issues"
-urls.Source = "https://github.com/wushenrong/legacy-puyo-tools.git"
-scripts.legacy-puyo-compress = "legacy_puyo_tools.cli.compress:app"
-scripts.legacy-puyo-convert = "legacy_puyo_tools.cli.convert:app"
-scripts.legacy-puyo-create = "legacy_puyo_tools.cli.create:app"
-scripts.legacy-puyo-decompress = "legacy_puyo_tools.cli.decompress:app"
+
+[project.urls]
+Changelog = "https://github.com/wushenrong/legacy-puyo-tools/blob/main/CHANGELOG.md"
+Homepage = "https://wushenrong.github.io/legacy-puyo-tools/"
+Issues = "https://github.com/wushenrong/legacy-puyo-tools/issues"
+Source = "https://github.com/wushenrong/legacy-puyo-tools.git"
+
+[project.scripts]
+# Convert CLI
+convert-fmp = "legacy_puyo_tools.cli.convert.fmp:convert_fmp"
+convert-fnt = "legacy_puyo_tools.cli.convert.fnt:convert_fnt"
+convert-fpd = "legacy_puyo_tools.cli.convert.fpd:convert_fpd"
+convert-mtx = "legacy_puyo_tools.cli.convert.mtx:convert_mtx"
+
+# Create CLI
+create-fmp = "legacy_puyo_tools.cli.create.fmp:create_fmp"
+create-fnt = "legacy_puyo_tools.cli.create.fnt:create_fnt"
+create-fpd = "legacy_puyo_tools.cli.create.fpd:create_fpd"
+create-mtx = "legacy_puyo_tools.cli.create.mtx:create_mtx"
+
 
 [dependency-groups]
 dev = [
-    "reuse>=5.0.2",
-    "ruff>=0.12.4",
-    "tox>=4.28",
-    "tox-gh-actions>=3.3",
-    "tox-uv>=1.26.2",
-    { include-group = "docs" },
-    { include-group = "lint" },
-    { include-group = "pylint" },
-    { include-group = "test" },
-    { include-group = "type" },
+  "reuse>=5",
+  "ruff>=0.17",
+  "tox>=4.28",
+  "tox-gh-actions>=3.3",
+  "tox-uv>=1.26",
+  { include-group = "docs" },
+  { include-group = "lint" },
+  { include-group = "pylint" },
+  { include-group = "test" },
+  { include-group = "type" },
 ]
-test = [ "pytest>=8.4.1", "pytest-cov>=6.2.1", "pytest-datadir>=1.8" ]
-type = [
-    "pyright[nodejs]>=1.1.403",
-    "types-lxml>=2025.3.30",
-    { include-group = "test" },
-]
+test = [ "pytest>=9", "pytest-cov>=6.2", "pytest-datadir>=1.8" ]
+type = [ "pyrefly>=1.5", "types-lxml>=2025.3", { include-group = "test" } ]
 docs = [
-    "furo>=2025.7.19",
-    "myst-parser[linkify]>=4.0.1",
-    "sphinx>=8.2.3",
-    "sphinx-copybutton>=0.5.2",
-    "sphinx-inline-tabs>=2023.4.21",
-    "sphinx-pyproject>=0.3",
-    "sphinxext-opengraph[social-cards]>=0.10",
+  "furo>=2025.7.19",
+  "myst-parser[linkify]>=4.0.1",
+  "sphinx>=8.2.3",
+  "sphinx-copybutton>=0.5.2",
+  "sphinx-inline-tabs>=2023.4.21",
+  "sphinx-pyproject>=0.3",
+  "sphinxext-opengraph[social-cards]>=0.10",
 ]
-lint = [ "pre-commit-uv>=4.1.4" ]
-pkg-meta = [ "check-wheel-contents>=0.6.1", "twine>=6.1", "uv>=0.8" ]
-pylint = [ "pylint>=3.3.7" ]
+lint = [ "pre-commit-uv>=4.1" ]
+pkg-meta = [ "check-wheel-contents>=0.6", "twine>=6.1", "uv>=0.8" ]
+pylint = [ "pylint>=3.3" ]
+
 
 [tool.ruff]
+src = [ "src", "tests" ]
 preview = true
 output-format = "concise"
-lint.select = [
-    "ANN",    # type annotations
-    "ARG",    # falke8 unused arguments
-    "B",      # flake8-bugbear
-    "C4",     # flake8-comprehensions
-    "COM818", # flake8-commas (let the formatter handle commas)
-    "D",      # pydocstyle
-    "DOC",    # pydoclint
-    "E",      # Error
-    "ERA",    # eradicate commented out code
-    "F",      # pyflakes
-    "FIX",    # flake8 fixme
-    "FURB",   # refurb
-    "I",      # isort
-    "ISC",    # flake8-implicit-str-concat
-    "N",      # pep8-naming
-    "PERF",   # Perflint: performance
-    "PGH",    # pygrep-hooks
-    "PIE",    # flake8-pie
-    "PT",     # flake8-pytest-style
-    "PTH",    # flake8-use-pathlib
-    "Q",      # flake8-quotes
-    "RUF",    # Ruff specific rules
-    "S",      # bandit security checks
-    "SIM",    # flake8-simplify
-    "UP",     # pyupgrade
-    "W",      # Warning
-    "YTT",    # flake8-2020
+lint.extend-select = [
+  "DOC", # pydoclint
+  "ERA", # eradicate commented out code
+  "I",   # Isort
+  "N",   # PEP8 Naming Scheme
+  "PL",  # Pylint Rules
 ]
-lint.per-file-ignores."**/tests/*" = [ "S101" ]  # We need asserts for pytest
+lint.per-file-ignores."**/tests/*" = [
+  "assert", # We need asserts for pytest
+]
 lint.typing-modules = [ "types-lxml" ]
 lint.pydocstyle.convention = "google"
-src = [ "src", "tests" ]
+
 
 [tool.pylint]
 # All done by ruff with DOC and FIX
 disable = [
-    "fixme",
-    "missing-class-docstring",
-    "missing-function-docstring",
-    "missing-module-docstring",
+  "fixme",
+  "line-too-long",
+  "missing-class-docstring",
+  "missing-function-docstring",
+  "missing-module-docstring",
 ]
 extension-pkg-allow-list = [ "lxml" ]
 max-line-length = 88
 output-format = "colorized"
 
+
 [tool.pyproject-fmt]
-column_width = 80
-indent = 4
+column_width = 88
+indent = 2
+table_format = "short"
+sub_table_spacing = "\n"
+separate_root_table = "\n\n"
+expand_tables = [
+  "project.scripts",
+  "project.urls",
+  "tool.sphinx-pyproject.html_theme_options",
+]
+
+
+[tool.pyrefly]
+project-includes = [ "src", "tests" ]
+infer-with-first-use = false
+
 
 [tool.pyright]
-typeCheckingMode = "strict"
 include = [ "src", "tests" ]
 
+
 [tool.pytest]
-ini_options.minversion = "8.4"
-ini_options.testpaths = "tests"
-ini_options.addopts = [ "--cov", "--import-mode=importlib" ]
+addopts = [ "--cov", "--import-mode=importlib" ]
+minversion = "9.0"
+testpaths = [ "tests" ]
+
 
 [tool.coverage]
 run.branch = true
 report.exclude_also = [
-    '@(abc\.)?abstractmethod',
-    'class .*\bProtocol\):',
-    "def __repr__",
-    "if __name__ == .__main__.:",
-    "if 0:",
-    "if self.debug:",
-    "if settings.DEBUG",
-    "if TYPE_CHECKING:",
-    "raise AssertionError",
-    "raise NotImplementedError",
+  '@(abc\.)?abstractmethod',
+  'class .*\bProtocol\):',
+  "def __repr__",
+  "if __name__ == .__main__.:",
+  "if 0:",
+  "if self.debug:",
+  "if settings.DEBUG",
+  "if TYPE_CHECKING:",
+  "raise AssertionError",
+  "raise NotImplementedError",
 ]
+
 
 [tool.sphinx-pyproject]
 copyright = "%Y Samuel Wu and Contributors"
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 extensions = [
-    "myst_parser",
-    "sphinx.ext.coverage",
-    "sphinx.ext.duration",
-    "sphinx.ext.extlinks",
-    "sphinx.ext.intersphinx",
-    "sphinx.ext.todo",
-    "sphinx_copybutton",
-    "sphinx_inline_tabs",
-    "sphinxext.opengraph",
+  "myst_parser",
+  "sphinx.ext.coverage",
+  "sphinx.ext.duration",
+  "sphinx.ext.extlinks",
+  "sphinx.ext.intersphinx",
+  "sphinx.ext.todo",
+  "sphinx_copybutton",
+  "sphinx_inline_tabs",
+  "sphinxext.opengraph",
 ]
-exclude_patterns = []
 templates_path = [ "_templates" ]
 nitpicky = true
 maximum_signature_line_length = 88
@@ -188,6 +198,8 @@ ogp_site_url = "https://wushenrong.github.io/legacy_puyo_tools/"
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 html_static_path = [ "_static" ]
 html_theme = "furo"
-html_theme_options.source_branch = "main"
-html_theme_options.source_directory = "docs/"
-html_theme_options.source_repository = "https://github.com/wushenrong/legacy-puyo-tools/"
+
+[tool.sphinx-pyproject.html_theme_options]
+source_branch = "main"
+source_directory = "docs/"
+source_repository = "https://github.com/wushenrong/legacy-puyo-tools/"

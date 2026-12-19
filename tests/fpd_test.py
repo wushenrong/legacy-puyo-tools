@@ -13,8 +13,8 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-from legacy_puyo_tools.cli.convert import convert_fpd
-from legacy_puyo_tools.cli.create import create_fpd
+from legacy_puyo_tools.cli.convert.fpd import convert_fpd
+from legacy_puyo_tools.cli.create.fpd import create_fpd
 from legacy_puyo_tools.exceptions import FileFormatError
 from legacy_puyo_tools.formats.fpd import Fpd
 
@@ -95,7 +95,7 @@ def test_fpd_lookup(lazy_datadir: Path) -> None:
     assert fpd_data[5] == "3"
 
     # The character '佛' in the sample fpd data should be the 9th index
-    assert fpd_data.get_index("佛") == 9
+    assert fpd_data.get_index("佛") == 9  # ruff: ignore[magic-value-comparison]
 
     # The 13th index in the sample fpd data should be the "second" 'A'
     assert fpd_data[13] == "A"
