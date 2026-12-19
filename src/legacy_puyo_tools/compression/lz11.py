@@ -59,7 +59,9 @@ def decompress_lz11(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
     def read_byte() -> int:
         return int.from_bytes(in_fp.read(1))
 
-    while out_fp.tell() < decompressed_size:
+    total_written = 0
+
+    while total_written < decompressed_size:
         flag = read_byte()
 
         for _ in range(_BITS_IN_BYTES):
@@ -101,14 +103,16 @@ def decompress_lz11(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
                     out_fp.seek(0, SEEK_END)
                     out_fp.write(repeat_byte)
 
-            if out_fp.tell() >= decompressed_size:
+            total_written = out_fp.tell()
+
+            if total_written >= decompressed_size:
                 break
 
             flag <<= 1
 
-    if out_fp.tell() != decompressed_size:
+    if total_written != decompressed_size:
         raise DecompressionError(
             "Decompressed size does not match the expected size.\n"
-            f"Expected: {decompressed_size}\nActual: {out_fp.tell()}",
+            f"Expected: {decompressed_size}\nActual: {total_written}",
             "LZ11",
         )

@@ -46,6 +46,9 @@ MTX64_IDENTIFIER_WORD_SIZE = 8
 MTX64_OFFSET_WORD_SIZE = 8
 
 
+_USE_64_BIT_OFFSET = 64
+
+
 @attrs.define
 class Mtx(FileFormat):
     strings: list[MtxString]
@@ -120,7 +123,7 @@ class Mtx(FileFormat):
         return cls(strings)
 
     def encode(self, fp: BinaryIO, *, offset_size: MtxOffsetSize = 32) -> None:
-        if offset_size == 64:
+        if offset_size == _USE_64_BIT_OFFSET:
             offset_word_size = MTX64_OFFSET_WORD_SIZE
             offset_identifier = MTX64_IDENTIFIER
         else:
