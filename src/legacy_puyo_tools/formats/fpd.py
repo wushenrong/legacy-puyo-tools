@@ -115,7 +115,7 @@ class Fpd(FileFormat, CharacterTable):
         with StringIO() as string_buffer:
             for character in self.entries.inverse:
                 while isinstance(character, int):
-                    character = self.entries[character]
+                    character = self.entries[character]  # ruff: ignore[redefined-for-or-with-target]
 
                 string_buffer.write(str(character))
 
@@ -152,7 +152,7 @@ class Fpd(FileFormat, CharacterTable):
             ) from e
 
         for i, (code_point, width) in enumerate(fpd_characters):
-            code_point = FpdCharacter(chr(code_point), width)
+            code_point = FpdCharacter(chr(code_point), width)  # ruff: ignore[redefined-for-or-with-target]
 
             if (character_index := character_table.inverse.get(code_point, -1)) != -1:
                 while character_table.inverse.get(character_index, -1) != -1:
@@ -179,7 +179,7 @@ class Fpd(FileFormat, CharacterTable):
         """
         for character in self.entries.inverse:
             while isinstance(character, int):
-                character = self.entries[character]
+                character = self.entries[character]  # ruff: ignore[redefined-for-or-with-target]
 
             try:
                 fp.write(character.encode())
@@ -232,7 +232,7 @@ class Fpd(FileFormat, CharacterTable):
 
         for character in self.entries.inverse:
             while isinstance(character, int):
-                character = self.entries[character]
+                character = self.entries[character]  # ruff: ignore[redefined-for-or-with-target]
 
             csv_writer.writerow(
                 attrs.asdict(

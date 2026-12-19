@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Samuel Wu
+#
+# SPDX-License-Identifier: MIT-0
+
+[formatting]
+compact_arrays = false

@@ -2,4 +2,4 @@
 #
 # SPDX-License-Identifier: MIT
 
-"""A commandline interface for the conversion tools."""
+"""A commandline interface for the conversion library."""

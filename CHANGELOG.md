@@ -20,12 +20,15 @@ lifetime.
 
 ### Changed
 
+- Split app commands into their own CLI programs.
 - Internal functions to raise exceptions if our expectations are somehow wrong.
 - The encoding type for Unicode errors from USC-2 to UTF-16.
 - Restructure types and exceptions, again.
 - Graphics encode and decode methods into their own module.
 - Moved types back to `typing.py`.
 - Let the user specify the number of columns for character tables.
+- Update Cloup to version 4.1.0.
+- Change from `pyright` to `pyrefly`.
 
 ### Removed
 
@@ -48,7 +51,7 @@ lifetime.
 - Moved types back into formats instead being in a typing module.
 - Convert non-black and white images instead of raising an exception.
 - Use PNG as the default image format instead of BMP.
-- Split the cli into create and convert commands.
+- Split the CLI into create and convert commands.
 
 ### Removed
 
