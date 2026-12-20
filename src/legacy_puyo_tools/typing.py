@@ -9,16 +9,16 @@ from typing import Literal, NewType
 import numpy as np
 import numpy.typing as npt
 
-type ImageOrientation = Literal["portrait", "landscape"]
-"""How the image can be orientated."""
-
-type BitmapGraphic = npt.NDArray[np.bool_]
+type BitmapGraphic = npt.NDArray[np.bool]
 """A 4 bits per pixel (4bpp), black and white, little-endian bitmap that stores the
 graphical data of a character. Pixels are stored row by row, in top-to-bottom and
 left-to-right order.
 
-This is a numpy type, so use numpy functions and operation to not have performance
-determinate.
+This is a numpy type, use numpy functions and operation to not have a performance
+degradation.
+
+You should use the more specific FmpCharacterGraphic or FntFormatVersion depending on
+which font graphics format you are using.
 """
 
 type FontFormat = Literal["FNT", "FPD"]
@@ -39,13 +39,10 @@ FntCharacterGraphic = NewType("FntCharacterGraphic", BitmapGraphic)
 type FntFormatVersion = Literal["PTE", "NDS", "GCIX", "GVRT", "PSP"]
 """The available format versions that the fnt supports.
 
-The PTE version is how the Puyo Text Editor encodes fnt.
+The PTE version is how Puyo Text Editor encodes fnt.
 """
 
 # Mtx
 
 type MtxString = list[int]
 """A list of indexes that points to a character in the fpd character table."""
-
-type MtxOffsetSize = Literal[32, 64]
-"""The size of the section and string offsets. Either 32 or 64 bits."""

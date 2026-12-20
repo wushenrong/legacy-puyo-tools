@@ -2,16 +2,15 @@
 #
 # SPDX-License-Identifier: MIT
 
-"""The cli to decompress files used by the Nintendo DS and 3DS."""
+"""The CLI to decompress files used by the Nintendo DS and 3DS."""
 
 from pathlib import Path
 
 import cloup
 
-from legacy_puyo_tools.cli._confopts import (
-    get_output_path,
+from legacy_puyo_tools.cli._argopts import (
     input_argument,
-    output_option,
+    output_argument,
 )
 from legacy_puyo_tools.compression import lz11
 
@@ -24,14 +23,14 @@ def app() -> None:
 
 @app.command(name="lz11")
 @input_argument("Path to a LZ11 compressed file.")
-@output_option
-def decompress_lz11(input_file: Path, output_file: Path | None) -> None:
+@output_argument("Output file. Defaults to ")
+def decompress_lz11(input_file: Path, output_file: Path) -> None:
     """Decompress a LZ11 compressed file."""
     with (
-        input_file.open("rb") as in_fp,
-        get_output_path(input_file, output_file, None).open("wb+") as out_fp,
+        input_file.open("rb") as ifp,
+        output_file.open("wb+") as ofp,
     ):
-        if in_fp.read(4) != lz11.COMP_LZ11_MAGIC_NUMBER:
-            in_fp.seek(0)
+        if ifp.peek(4) == lz11.COMP_LZ11_MAGIC_NUMBER:
+            ifp.read(4)
 
-        lz11.decompress_lz11(in_fp, out_fp)
+        lz11.decompress_lz11(ifp, ofp)

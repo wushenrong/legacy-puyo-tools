@@ -21,8 +21,8 @@ from bidict import OrderedBidict
 from legacy_puyo_tools.exceptions import FileFormatError
 from legacy_puyo_tools.formats._csv import CSV_TABLE_HEADER, get_csv_reader
 from legacy_puyo_tools.formats.base import (
-    BaseCharacterTable,
-    BaseFileFormat,
+    CharacterTable,
+    FileFormat,
 )
 
 FPD_CHARACTER_ENTRY_FORMAT = "<HB"
@@ -54,6 +54,7 @@ class FpdCharacter:
 
     code_point: str
     """A string that stores a single character."""
+
     width: int = attrs.field(default=0x0, eq=False)
     """How wide should the character be, only used in the Nintendo DS versions of the
     games."""
@@ -65,13 +66,14 @@ class FpdCharacter:
     def encode(self) -> bytes:
         """Encode the character to a fpd character entry.
 
+        Returns:
+            The character's Unicode code point in little-endian and its width.
+
+
         Raises:
             UnicodeEncodeError:
                 The character is not in the Basic Multilingual Plane, or a code point
                 from `U+0000` to `U+FFFF`.
-
-        Returns:
-            The character's Unicode code point in little-endian and its width.
         """
         try:
             return struct.pack(
@@ -88,7 +90,7 @@ class FpdCharacter:
 
 
 @attrs.define
-class Fpd(BaseFileFormat, BaseCharacterTable):
+class Fpd(FileFormat, CharacterTable):
     """A fpd character table.
 
     The fpd stores a character table in which each entry is placed right next to each
@@ -114,7 +116,7 @@ class Fpd(BaseFileFormat, BaseCharacterTable):
         with StringIO() as string_buffer:
             for character in self.entries.inverse:
                 while isinstance(character, int):
-                    character = self.entries[character]
+                    character = self.entries[character]  # ruff: ignore[redefined-for-or-with-target]
 
                 string_buffer.write(str(character))
 
@@ -132,13 +134,13 @@ class Fpd(BaseFileFormat, BaseCharacterTable):
             fp:
                 A file-like object in binary mode containing a fpd character table.
 
+        Returns:
+            A fpd character table.
+
         Raises:
             FileFormatError:
                 The given fpd character table contains entries that does not conform to
                 the fpd character format.
-
-        Returns:
-            A fpd character table.
         """
         character_table: OrderedBidict[int, int | FpdCharacter] = OrderedBidict()
 
@@ -151,7 +153,7 @@ class Fpd(BaseFileFormat, BaseCharacterTable):
             ) from e
 
         for i, (code_point, width) in enumerate(fpd_characters):
-            code_point = FpdCharacter(chr(code_point), width)
+            code_point = FpdCharacter(chr(code_point), width)  # ruff: ignore[redefined-for-or-with-target]
 
             if (character_index := character_table.inverse.get(code_point, -1)) != -1:
                 while character_table.inverse.get(character_index, -1) != -1:
@@ -178,7 +180,7 @@ class Fpd(BaseFileFormat, BaseCharacterTable):
         """
         for character in self.entries.inverse:
             while isinstance(character, int):
-                character = self.entries[character]
+                character = self.entries[character]  # ruff: ignore[redefined-for-or-with-target]
 
             try:
                 fp.write(character.encode())
@@ -231,7 +233,7 @@ class Fpd(BaseFileFormat, BaseCharacterTable):
 
         for character in self.entries.inverse:
             while isinstance(character, int):
-                character = self.entries[character]
+                character = self.entries[character]  # ruff: ignore[redefined-for-or-with-target]
 
             csv_writer.writerow(
                 attrs.asdict(
