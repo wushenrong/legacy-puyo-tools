@@ -1031,7 +1031,7 @@ wheels = [
 
 [[package]]
 name = "legacy-puyo-tools"
-version = "2026.12.19"
+version = "2026.12.20"
 source = { editable = "." }
 dependencies = [
     { name = "attrs" },
@@ -1063,7 +1063,7 @@ dev = [
     { name = "sphinx-pyproject" },
     { name = "sphinxext-opengraph", extra = ["social-cards"] },
     { name = "tox" },
-    { name = "tox-gh-actions" },
+    { name = "tox-gh" },
     { name = "tox-uv" },
     { name = "types-lxml" },
 ]
@@ -1124,7 +1124,7 @@ dev = [
     { name = "pytest", specifier = ">=9" },
     { name = "pytest-cov", specifier = ">=6.2" },
     { name = "pytest-datadir", specifier = ">=1.8" },
-    { name = "pytest-regressions", extras = ["image"], specifier = ">=3.0.0" },
+    { name = "pytest-regressions", extras = ["image"], specifier = ">=3" },
     { name = "reuse", specifier = ">=5" },
     { name = "ruff", specifier = ">=0.17" },
     { name = "sphinx", specifier = ">=8.2.3" },
@@ -1133,7 +1133,7 @@ dev = [
     { name = "sphinx-pyproject", specifier = ">=0.3" },
     { name = "sphinxext-opengraph", extras = ["social-cards"], specifier = ">=0.10" },
     { name = "tox", specifier = ">=4.28" },
-    { name = "tox-gh-actions", specifier = ">=3.3" },
+    { name = "tox-gh", specifier = ">=1.9" },
     { name = "tox-uv", specifier = ">=1.26" },
     { name = "types-lxml", specifier = ">=2025.3" },
 ]
@@ -1157,14 +1157,14 @@ test = [
     { name = "pytest", specifier = ">=9" },
     { name = "pytest-cov", specifier = ">=6.2" },
     { name = "pytest-datadir", specifier = ">=1.8" },
-    { name = "pytest-regressions", extras = ["image"], specifier = ">=3.0.0" },
+    { name = "pytest-regressions", extras = ["image"], specifier = ">=3" },
 ]
 type = [
     { name = "pyrefly", specifier = ">=1.5" },
     { name = "pytest", specifier = ">=9" },
     { name = "pytest-cov", specifier = ">=6.2" },
     { name = "pytest-datadir", specifier = ">=1.8" },
-    { name = "pytest-regressions", extras = ["image"], specifier = ">=3.0.0" },
+    { name = "pytest-regressions", extras = ["image"], specifier = ">=3" },
     { name = "types-lxml", specifier = ">=2025.3" },
 ]
 
@@ -2593,15 +2593,15 @@ wheels = [
 ]
 
 [[package]]
-name = "tox-gh-actions"
-version = "3.5.1"
+name = "tox-gh"
+version = "1.9.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "tox" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/50/3f/546fbec0a3130bd8c8b60eb803de97a8a14587d667d331d5ff2481ffcb39/tox_gh_actions-3.5.1.tar.gz", hash = "sha256:64110badbcfa0443a4a35102dbc4b9141926f9e5114f62f97e66a234e177b7a5", size = 19364, upload-time = "2026-11-18T13:34:36.245Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/62/34/c547955bf0a7b43ac985070f51bb6665059c87f6b595ed812d265fe9987d/tox_gh-1.9.9.tar.gz", hash = "sha256:8e54c461179045a44334bdcd3b5ecd689b35fea97667502f6a03e5d5390e5716", size = 14833, upload-time = "2026-12-15T00:21:20.925Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/26/bf/f5809d564075ec3e7202418221c4428f824857f073beabe5fd28d59473ef/tox_gh_actions-3.5.1-py3-none-any.whl", hash = "sha256:c8183a4ec490d59770e10b68e6062bcf5421b7c9159f66842591da0aa21c8bf7", size = 10033, upload-time = "2026-11-18T13:34:35.129Z" },
+    { url = "https://files.pythonhosted.org/packages/03/69/0797c071a1eeb7fda99a6b8146a56a722f81ffe299e6579e01bccdc63887/tox_gh-1.9.9-py3-none-any.whl", hash = "sha256:ae3d90e8af792d674b0678fab366b1e90a7cc665c930ea83f4fe1d12cda7d553", size = 69915, upload-time = "2026-12-15T00:21:19.821Z" },
 ]
 
 [[package]]

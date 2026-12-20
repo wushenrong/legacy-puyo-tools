@@ -23,14 +23,6 @@ repos:
     hooks:
       - id: pyproject-fmt
 
-  - repo: https://github.com/tox-dev/tox-ini-fmt
-    rev: "1.11.1"
-    hooks:
-      - id: tox-ini-fmt
-        args:
-          - "-p"
-          - "pylint,lint,type"
-
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.8
     hooks:
