@@ -10,13 +10,12 @@ requires = [ "hatchling" ]
 
 [project]
 name = "legacy-puyo-tools"
-version = "2026.12.19"
-description = "A tool to edit text for older Puyo Puyo games."
+version = "2026.12.20"
+description = "A tool to edit text and graphics for older Puyo Puyo games."
 readme = "README.md"
 keywords = [ "puyopuyo" ]
 license = "MIT"
 license-files = [ "LICENSE" ]
-authors = [ { name = "Samuel Wu", email = "twopizza9621536@gmail.com" } ]
 requires-python = ">=3.12"
 classifiers = [
   "Development Status :: 2 - Pre-Alpha",
@@ -43,6 +42,10 @@ dependencies = [
   "numpy>=2.5",
   "pillow>=12",
 ]
+
+[[project.authors]]
+name = "Samuel Wu"
+email = "twopizza9621536@gmail.com"
 
 [project.urls]
 Changelog = "https://github.com/wushenrong/legacy-puyo-tools/blob/main/CHANGELOG.md"
@@ -102,7 +105,10 @@ pylint = [ "pylint>=3.3" ]
 src = [ "src", "tests" ]
 preview = true
 output-format = "concise"
-lint.extend-select = [
+
+[tool.ruff.lint]
+extend-select = [
+  "D",   # pydocstyle
   "DOC", # pydoclint
   "ERA", # Eradicate commented out code
   "FIX", # TODOs and FIXMEs
@@ -111,11 +117,11 @@ lint.extend-select = [
   "PL",  # Pylint
   "PT",  # Pytest
 ]
-lint.per-file-ignores."**/tests/*" = [
+per-file-ignores."tests/*.py" = [
   "assert", # We need asserts for pytest
 ]
-lint.typing-modules = [ "types-lxml" ]
-lint.pydocstyle.convention = "google"
+typing-modules = [ "types-lxml" ]
+pydocstyle.convention = "google"
 
 
 [tool.pylint]
@@ -138,13 +144,7 @@ indent = 2
 table_format = "short"
 sub_table_spacing = "\n"
 separate_root_table = "\n\n"
-expand_tables = [
-  "project.scripts",
-  "project.urls",
-  "tool.ruff.lint",
-  "tool.sphinx-pyproject",
-  "tool.tox",
-]
+expand_tables = [ "project", "tool.ruff", "tool.sphinx-pyproject", "tool.tox" ]
 
 
 [tool.pyrefly]

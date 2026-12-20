@@ -10,16 +10,17 @@ respectively.
 This project is still in development, expect **major breaking changes** over its
 lifetime.
 
-## 2026-12-19
+## 2026-12-20
 
 ### Added
 
-- Support for 64 bit offsets for `mtx`.
-- Support for the `fnt` format.
+- Support for 64-bit offsets for `mtx`.
+- Support for the `fnt` file format.
 - LZ11 compression algorithm for `fnt`.
 
 ### Changed
 
+- Update dependencies.
 - Split app commands into their own CLI programs.
 - Make the output of programs as required arguments.
 - Internal functions to raise exceptions if our expectations are somehow wrong.
@@ -27,9 +28,7 @@ lifetime.
 - Restructure types and exceptions, again.
 - Graphics encode and decode methods into their own module.
 - Let the user specify the number of columns for character tables.
-- Use a boolean switch for encoding MTX using 64-bit offsets.
 - Moved types back to `typing.py`.
-- Update Cloup to version 4.1.0.
 - Change from `pyright` to `pyrefly`.
 
 ### Removed
@@ -93,7 +92,7 @@ lifetime.
 
 ### Added
 
-- Conversion support for the `fmp` format.
+- Conversion support for the `fmp` file format.
 
 ### Changed
 
@@ -144,7 +143,7 @@ lifetime.
 ### Added
 
 - Installation, usage, and supported games sections in README.md.
-- Information about the `fmp` format (#2).
+- Information about the `fmp` file format (#2).
 
 ### Changed
 

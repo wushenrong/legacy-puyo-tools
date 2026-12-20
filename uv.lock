@@ -1031,7 +1031,7 @@ wheels = [
 
 [[package]]
 name = "legacy-puyo-tools"
-version = "2026.12.19"
+version = "2026.12.20"
 source = { editable = "." }
 dependencies = [
     { name = "attrs" },
