@@ -10,11 +10,10 @@ from pathlib import Path
 import cloup
 
 from legacy_puyo_tools.cli._argopts import (
-    get_output_path,
     input_argument,
     mtx_constraint,
     mtx_options,
-    output_option,
+    output_argument,
 )
 from legacy_puyo_tools.formats.fnt import Fnt
 from legacy_puyo_tools.formats.fpd import Fpd
@@ -23,18 +22,18 @@ from legacy_puyo_tools.typing import FontFormat, TableFormat
 
 
 @cloup.command(show_constraints=True)
-@input_argument("Path to the mtx file.")
-@output_option("Output file. Defaults to `INPUT_FILE`.xml")
+@input_argument("Path to the MTX file.")
+@output_argument("Path to the resulting XML file.")
 @mtx_options()
 @mtx_constraint()
 def convert_mtx(
     input_file: Path,
-    output_file: Path | None,
+    output_file: Path,
     table: Path,
     table_format: TableFormat,
     font_format: FontFormat,
 ) -> None:
-    """Extract text from a mtx file."""
+    """Extract text from a MTX file."""
     if table_format == "CSV":
         with table.open("r", encoding="utf-8", newline="") as table_fp:
             if font_format == "FNT":
@@ -50,6 +49,6 @@ def convert_mtx(
 
     with (
         input_file.open("rb") as ifp,
-        get_output_path(input_file, output_file, ".xml").open("wb") as ofp,
+        output_file.open("wb") as ofp,
     ):
         ofp.write(Mtx.decode(ifp).write_xml(font))

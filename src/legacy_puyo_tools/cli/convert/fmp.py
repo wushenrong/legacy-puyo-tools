@@ -10,9 +10,8 @@ import cloup
 
 from legacy_puyo_tools.cli._argopts import (
     fmp_options,
-    get_output_path,
     input_argument,
-    output_option,
+    output_argument,
     padding_option,
     table_options,
 )
@@ -21,19 +20,19 @@ from legacy_puyo_tools.typing import FmpFontSize
 
 
 @cloup.command()
-@input_argument("Path to the fmp file containing graphics data.")
-@output_option("Output file. Defaults to `INPUT_FILE`.png")
+@input_argument("Path to the FMP file containing graphics data.")
+@output_argument("Path to the resulting FMP file.")
 @fmp_options()
 @padding_option()
 @table_options()
 def convert_fmp(
     input_file: Path,
-    output_file: Path | None,
+    output_file: Path,
     font_size: FmpFontSize,
     columns: int,
     padding: int,
 ) -> None:
-    """Extract character graphics from a fmp file to an image.
+    """Extract character graphics from a FMP file to an image.
 
     Image format defaults to PNG.
     """
@@ -41,4 +40,4 @@ def convert_fmp(
         Fmp.decode(ifp, font_size=font_size).write_image(
             columns,
             padding,
-        ).save(get_output_path(input_file, output_file, ".png"))
+        ).save(output_file)

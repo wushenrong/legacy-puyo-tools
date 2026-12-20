@@ -46,6 +46,3 @@ The PTE version is how Puyo Text Editor encodes fnt.
 
 type MtxString = list[int]
 """A list of indexes that points to a character in the fpd character table."""
-
-type MtxOffsetSize = Literal[32, 64]
-"""The size of the section and string offsets. Either 32 or 64 bits."""

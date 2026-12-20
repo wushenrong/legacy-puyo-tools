@@ -12,20 +12,16 @@ import cloup
 from cloup.constraints import Equal, If, all_or_none, mutually_exclusive
 
 
-def get_output_path(input_file: Path, output_file: Path | None, extension: str):
-    return output_file or Path(input_file.name).with_suffix(extension)
-
-
 def input_argument(help_text: str) -> Callable[[Any], Any]:
     return cloup.argument(
-        "input_file", help=help_text, type=cloup.Path(path_type=Path, dir_okay=False)
+        "input_file",
+        help=help_text,
+        type=cloup.Path(exists=True, path_type=Path, dir_okay=False),
     )
 
 
-def output_option(help_text: str) -> Callable[[Any], Any]:
-    return cloup.option(
-        "--output",
-        "-o",
+def output_argument(help_text: str) -> Callable[[Any], Any]:
+    return cloup.argument(
         "output_file",
         help=help_text,
         type=cloup.Path(dir_okay=False, writable=True, path_type=Path),
