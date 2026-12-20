@@ -13,14 +13,14 @@ from legacy_puyo_tools.cli._argopts import (
     input_argument,
     mtx_constraint,
     mtx_options,
-    output_option,
+    output_argument,
 )
 from legacy_puyo_tools.typing import FontFormat, TableFormat
 
 
 @cloup.command(show_constraints=True)
 @input_argument("Path to the XML file that contains manzai dialog.")
-@output_option("Output file. Defaults to `INPUT_FILE`.mtx.")
+@output_argument("Path to the resulting MTX file.")
 @mtx_options()
 @mtx_constraint()
 def create_mtx(

@@ -9,10 +9,13 @@ ABC, 123, bo fo mo fo, 123, A, ' ', ra ri ru re ro (hiragana and katakana), A".
 """
 
 from pathlib import Path
+from typing import NamedTuple
 
 import pytest
 from click.testing import CliRunner
-from PIL import Image, ImageChops
+from PIL import Image
+from pytest_regressions.file_regression import FileRegressionFixture
+from pytest_regressions.image_regression import ImageRegressionFixture
 
 from legacy_puyo_tools.cli.convert.fmp import convert_fmp
 from legacy_puyo_tools.cli.create.fmp import create_fmp
@@ -20,96 +23,92 @@ from legacy_puyo_tools.exceptions import FileFormatError
 from legacy_puyo_tools.formats.fmp import Fmp
 
 
+class _FileArgs(NamedTuple):
+    input: str
+    output: str
+
+
+class _FmpCovertOpts(NamedTuple):
+    font_size: int
+    columns: int
+
+
 @pytest.mark.parametrize(
-    ("input_file", "output_file", "font_size", "columns"),
+    ("files", "opts"),
     [
-        ("ark.fmp", None, 14, 5),
-        ("fusion.fmp", "custom_table.png", 8, 6),
+        (_FileArgs("ark.fmp", "ark.png"), _FmpCovertOpts(14, 5)),
+        (_FileArgs("fusion.fmp", "fusion.png"), _FmpCovertOpts(8, 6)),
     ],
+    ids=("ark_14", "fusion_8"),
 )
 def test_fmp_conversion(
+    image_regression: ImageRegressionFixture,
+    tmp_path: Path,
     lazy_datadir: Path,
-    input_file: str,
-    output_file: str | None,
-    font_size: int,
-    columns: int,
+    files: _FileArgs,
+    opts: _FmpCovertOpts,
 ) -> None:
     """Test converting a fmp file."""
     cli_runner = CliRunner()
 
-    expected_image_path = Path(input_file).with_suffix(".png")
+    output_path = tmp_path / files.output
 
-    with (
-        cli_runner.isolated_filesystem(),
-        Image.open(lazy_datadir / expected_image_path) as expected_image,
-    ):
-        input_arguments = [
-            str(lazy_datadir / input_file),
-            "--font-size",
-            str(font_size),
-            "--columns",
-            str(columns),
-        ]
+    input_arguments = [
+        "--font-size",
+        str(opts.font_size),
+        "--columns",
+        str(opts.columns),
+        str(lazy_datadir / "originals" / files.input),
+        str(output_path),
+    ]
 
-        if output_file:
-            output_path = Path(output_file)
-            input_arguments.extend(("--output", output_file))
-        else:
-            output_path = expected_image_path
+    result = cli_runner.invoke(convert_fmp, input_arguments)
 
-        result = cli_runner.invoke(convert_fmp, input_arguments)
+    assert result.exit_code == 0
 
-        assert result.exit_code == 0
-
-        with Image.open(output_path) as converted_image:
-            difference = ImageChops.difference(expected_image, converted_image)
-
-            assert difference.getbbox() is None
+    with Image.open(output_path) as converted_image:
+        image_regression.check(converted_image)
 
 
 @pytest.mark.parametrize(
-    ("input_file", "output_file", "font_size"),
+    ("files", "font_size"),
     [
-        ("ark.png", None, 14),
-        ("fusion.png", "custom_table.fmp", 8),
-        ("colored_ark.png", None, 14),
+        (_FileArgs("ark.png", "ark.fmp"), 14),
+        (_FileArgs("fusion.png", "custom_table.fmp"), 8),
+        (_FileArgs("colored_ark.png", "colored_ark.fmp"), 14),
     ],
+    ids=("ark_14", "fusion_8", "colored_ark_14"),
 )
 def test_fmp_creation(
-    lazy_datadir: Path, input_file: str, output_file: str | None, font_size: int
+    file_regression: FileRegressionFixture,
+    tmp_path: Path,
+    lazy_datadir: Path,
+    files: _FileArgs,
+    font_size: int,
 ) -> None:
     """Test creating a fmp file."""
     cli_runner = CliRunner()
 
-    expected_fmp_path = Path(input_file).with_suffix(".fmp")
-    expected_fmp = (lazy_datadir / expected_fmp_path).read_bytes()
+    output_path = tmp_path / files.output
 
-    with cli_runner.isolated_filesystem():
-        input_arguments = [
-            str(lazy_datadir / input_file),
-            "--font-size",
-            str(font_size),
-        ]
+    input_arguments = [
+        "--font-size",
+        str(font_size),
+        str(lazy_datadir / "originals" / files.input),
+        str(output_path),
+    ]
 
-        if output_file:
-            output_path = Path(output_file)
-            input_arguments.extend(("--output", output_file))
-        else:
-            output_path = expected_fmp_path
+    result = cli_runner.invoke(create_fmp, input_arguments)
 
-        result = cli_runner.invoke(create_fmp, input_arguments)
+    assert result.exit_code == 0
 
-        assert result.exit_code == 0
-
-        converted_fmp = output_path.read_bytes()
-
-        assert converted_fmp == expected_fmp
+    file_regression.check(output_path.read_bytes(), extension=".fmp", binary=True)
 
 
 def test_fmp_exceptions(lazy_datadir: Path) -> None:
     """Test rasing exceptions when the inputs are incorrect."""
-    test_fmp = lazy_datadir / "colored_ark.fmp"
-    test_image = lazy_datadir / "colored_ark.png"
+    test_fmp = lazy_datadir / "originals" / "colored_ark.fmp"
+    test_image = lazy_datadir / "originals" / "colored_ark.png"
 
     with (
         pytest.raises(

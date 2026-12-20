@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 from click.testing import CliRunner
+from pytest_regressions.file_regression import FileRegressionFixture
 
 from legacy_puyo_tools.cli.convert.fpd import convert_fpd
 from legacy_puyo_tools.cli.create.fpd import create_fpd
@@ -19,65 +20,43 @@ from legacy_puyo_tools.exceptions import FileFormatError
 from legacy_puyo_tools.formats.fpd import Fpd
 
 
-@pytest.mark.parametrize(("output_file"), [(None), ("custom.csv")])
-def test_fpd_conversion(lazy_datadir: Path, output_file: str | None) -> None:
+def test_fpd_conversion(
+    file_regression: FileRegressionFixture, tmp_path: Path, lazy_datadir: Path
+) -> None:
     """Test converting a fpd file."""
     cli_runner = CliRunner()
 
-    fpd_file = "sample.fpd"
+    output_path = tmp_path / "custom.csv"
 
-    expected_csv_path = Path(fpd_file).with_suffix(".csv")
-    expected_csv = (lazy_datadir / expected_csv_path).read_text(encoding="utf-8")
+    input_arguments = [str(lazy_datadir / "originals" / "sample.fpd"), str(output_path)]
 
-    with cli_runner.isolated_filesystem():
-        input_arguments = [str(lazy_datadir / fpd_file)]
+    result = cli_runner.invoke(convert_fpd, input_arguments)
 
-        if output_file:
-            output_path = Path(output_file)
-            input_arguments.extend(("--output", output_file))
-        else:
-            output_path = expected_csv_path
+    assert result.exit_code == 0
 
-        result = cli_runner.invoke(convert_fpd, input_arguments)
-
-        assert result.exit_code == 0
-
-        converted_csv = output_path.read_text(encoding="utf-8")
-
-        assert converted_csv == expected_csv
+    file_regression.check(output_path.read_text(), extension=".csv")
 
 
-@pytest.mark.parametrize(("output_file"), [(None), ("custom.fpd")])
-def test_fpd_creation(lazy_datadir: Path, output_file: str) -> None:
+def test_fpd_creation(
+    file_regression: FileRegressionFixture, tmp_path: Path, lazy_datadir: Path
+) -> None:
     """Test creating a fpd file."""
     cli_runner = CliRunner()
 
-    csv_file = "sample.csv"
+    output_path = tmp_path / "custom.fpd"
 
-    expected_fpd_path = Path(csv_file).with_suffix(".fpd")
-    expected_fpd = (lazy_datadir / expected_fpd_path).read_bytes()
+    input_arguments = [str(lazy_datadir / "originals" / "sample.csv"), str(output_path)]
 
-    with cli_runner.isolated_filesystem():
-        input_arguments = [str(lazy_datadir / csv_file)]
+    result = cli_runner.invoke(create_fpd, input_arguments)
 
-        if output_file:
-            output_path = Path(output_file)
-            input_arguments.extend(("--output", output_file))
-        else:
-            output_path = expected_fpd_path
+    assert result.exit_code == 0
 
-        result = cli_runner.invoke(create_fpd, input_arguments)
-
-        assert result.exit_code == 0
-
-        converted_fpd = output_path.read_bytes()
-
-        assert converted_fpd == expected_fpd
+    file_regression.check(output_path.read_bytes(), extension=".fpd", binary=True)
 
 
 def test_fpd_to_string(lazy_datadir: Path) -> None:
     """Test converting to a string from a fpd character table."""
-    fpd_file = lazy_datadir / "sample.fpd"
+    fpd_file = lazy_datadir / "originals" / "sample.fpd"
     sample_string = "ABC123波泼摸佛一二三A らりるれろラリルレロA"
 
     with fpd_file.open("rb") as fp:
@@ -86,7 +65,7 @@ def test_fpd_to_string(lazy_datadir: Path) -> None:
 
 def test_fpd_lookup(lazy_datadir: Path) -> None:
     """Test looking up a character and index from a fpd character table."""
-    fpd_file = lazy_datadir / "sample.fpd"
+    fpd_file = lazy_datadir / "originals" / "sample.fpd"
 
     with fpd_file.open("rb") as fp:
         fpd_data = Fpd.decode(fp)
@@ -103,10 +82,10 @@ def test_fpd_lookup(lazy_datadir: Path) -> None:
 
 def test_fpd_exceptions(lazy_datadir: Path) -> None:
     """Test rasing exceptions when the input files are in the invalid format."""
-    invalid_fpd = lazy_datadir / "invalid.fpd"
-    invalid_csv = lazy_datadir / "invalid.csv"
-    surrogate_csv = lazy_datadir / "surrogate.csv"
-    surrogate_fpd = lazy_datadir / "surrogate.fpd"
+    invalid_fpd = lazy_datadir / "originals" / "invalid.fpd"
+    invalid_csv = lazy_datadir / "originals" / "invalid.csv"
+    surrogate_csv = lazy_datadir / "originals" / "surrogate.csv"
+    surrogate_fpd = lazy_datadir / "originals" / "surrogate.fpd"
 
     with invalid_fpd.open("rb") as fpd_fp, pytest.raises(FileFormatError):
         Fpd.decode(fpd_fp)

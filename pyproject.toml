@@ -10,7 +10,7 @@ requires = [ "hatchling" ]
 
 [project]
 name = "legacy-puyo-tools"
-version = "2025.10.10.1"
+version = "2026.12.19"
 description = "A tool to edit text for older Puyo Puyo games."
 readme = "README.md"
 keywords = [ "puyopuyo" ]
@@ -77,7 +77,12 @@ dev = [
   { include-group = "test" },
   { include-group = "type" },
 ]
-test = [ "pytest>=9", "pytest-cov>=6.2", "pytest-datadir>=1.8" ]
+test = [
+  "pytest>=9",
+  "pytest-cov>=6.2",
+  "pytest-datadir>=1.8",
+  "pytest-regressions[image]>=3",
+]
 type = [ "pyrefly>=1.5", "types-lxml>=2025.3", { include-group = "test" } ]
 docs = [
   "furo>=2025.7.19",
@@ -102,7 +107,8 @@ lint.extend-select = [
   "ERA", # eradicate commented out code
   "I",   # Isort
   "N",   # PEP8 Naming Scheme
-  "PL",  # Pylint Rules
+  "PL",  # Pylint
+  "PT",  # Pytest
 ]
 lint.per-file-ignores."**/tests/*" = [
   "assert", # We need asserts for pytest

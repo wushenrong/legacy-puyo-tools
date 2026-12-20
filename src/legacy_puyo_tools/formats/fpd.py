@@ -54,6 +54,7 @@ class FpdCharacter:
 
     code_point: str
     """A string that stores a single character."""
+
     width: int = attrs.field(default=0x0, eq=False)
     """How wide should the character be, only used in the Nintendo DS versions of the
     games."""
