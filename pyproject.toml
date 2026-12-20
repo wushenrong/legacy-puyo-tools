@@ -71,7 +71,7 @@ create-mtx = "legacy_puyo_tools.cli.create.mtx:create_mtx"
 dev = [
   "reuse>=5",
   "ruff>=0.17",
-  "tox>=4.28",
+  "tox>=4.31",
   "tox-gh>=1.9",
   "tox-uv>=1.26",
   { include-group = "docs" },
@@ -179,8 +179,8 @@ report.exclude_also = [
 
 
 [tool.tox]
-requires = [ "tox>=4.27", "tox-gh>=1.9", "tox-uv>=1.26" ]
-env_list = [ "py3.15", "py3.14", "py3.13", "py3.12", "lint", "pylint", "type" ]
+requires = [ "tox>=4.31", "tox-gh>=1.9", "tox-uv>=1.26" ]
+env_list = [ "py315", "py314", "py313", "py312", "lint", "pylint", "type" ]
 
 [tool.tox.env.lint]
 description = "Run other linters and formatters"
@@ -222,6 +222,7 @@ dependency_groups = [ "pylint", "test" ]
 commands = [ [ "pylint", "src", "tests" ] ]
 
 [tool.tox.env.type]
+runner = "uv-venv-lock-runner"
 description = "Run type checker"
 base_python = "3.12"
 dependency_groups = [ "type" ]
@@ -234,10 +235,10 @@ dependency_groups = [ "test" ]
 commands = [ [ "pytest", "{tty:--color=yes}" ] ]
 
 [tool.tox.gh.python]
-"3.12" = [ "py3.12", "lint", "type", "pkg_meta" ]
-"3.13" = [ "py3.13" ]
-"3.14" = [ "py3.14" ]
-"3.15" = [ "py3.15", "pylint" ]
+"3.12" = [ "py312", "lint", "type", "pkg_meta" ]
+"3.13" = [ "py313" ]
+"3.14" = [ "py314" ]
+"3.15" = [ "py315", "pylint" ]
 
 
 [tool.sphinx-pyproject]

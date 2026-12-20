@@ -39,15 +39,18 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - uses: astral-sh/setup-uv@v10.4.2
-        with:
-          enable-cache: true
-          cache-dependency-glob: "pyproject.toml"
-
       - uses: actions/cache@v6
         with:
           path: ~/.cache/pre-commit
           key: pre-commit-4|${{ matrix.python-version }}|${{ hashFiles('.pre-commit-config.yaml') }}
 
-      - name: Run test with tox
-        run: uv run tox
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: "pyproject.toml"
+
+      - name: Install tox
+        run: uv tool install tox --with tox-uv --with tox-gh
+
+      - name: Run tests
+        run: tox
