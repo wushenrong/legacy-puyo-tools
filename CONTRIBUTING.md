@@ -55,6 +55,8 @@ cd legacy-python-tools
 uv sync
 # Activate development environment
 ./.venv/Scripts/activate
+# Install pre-commit hook
+pre-commit install
 # Run linters and tests
 tox
 ```

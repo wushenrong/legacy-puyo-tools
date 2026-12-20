@@ -34,7 +34,9 @@ def test_fpd_conversion(
 
     assert result.exit_code == 0
 
-    file_regression.check(output_path.read_text(), extension=".csv")
+    file_regression.check(
+        output_path.read_text(encoding="utf-8"), encoding="utf-8", extension=".csv"
+    )
 
 
 def test_fpd_creation(
