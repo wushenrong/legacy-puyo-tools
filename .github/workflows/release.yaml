@@ -19,21 +19,23 @@ jobs:
       id-token: write
     steps:
       # Setup environment
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version-file: "pyproject.toml"
 
-      - uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@v10.4.2
 
       - name: Build package
         run: uv build
 
-      - name: Upload package to existing release
-        uses: softprops/action-gh-release@v2
+      - name: Upload package to existing drafted release
+        uses: softprops/action-gh-release@v3
         with:
-          files: dist/legacy_puyo_tools-*
+          draft: true
+          files: legacy_puyo_tools-*
+          working_directory: dist
 
       - name: Publish package
         run: uv publish --trusted-publishing always

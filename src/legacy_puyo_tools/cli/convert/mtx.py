@@ -2,8 +2,10 @@
 #
 # SPDX-License-Identifier: MIT
 
-"""The CLI program to convert a MTX file from Puyo Puyo! 15th Anniversary, 7,
-and Puyo Puyo!! 20th Anniversary."""
+"""The CLI program to convert a MTX file from older Puyo Puyo games.
+
+Supports Puyo Puyo! 15th Anniversary, 7, and Puyo Puyo!! 20th Anniversary.
+"""
 
 from pathlib import Path
 
