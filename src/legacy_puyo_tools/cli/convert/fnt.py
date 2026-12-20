@@ -10,9 +10,8 @@ import cloup
 
 from legacy_puyo_tools.cli._argopts import (
     extract_option,
-    get_output_path,
     input_argument,
-    output_option,
+    output_argument,
     padding_option,
     table_options,
 )
@@ -20,19 +19,19 @@ from legacy_puyo_tools.formats.fnt import Fnt
 
 
 @cloup.command()
-@input_argument("Path to the fnt file containing character and graphics data.")
-@output_option("Output file. Defaults to `INPUT_FILE`.csv")
+@input_argument("Path to the FNT file containing character and graphics data.")
+@output_argument("Path the the resulting CSV file.")
 @extract_option()
 @padding_option()
 @table_options()
 def convert_fnt(
     input_file: Path,
-    output_file: Path | None,
+    output_file: Path,
     extract_graphics: bool,
     columns: int,
     padding: int,
 ) -> None:
-    """Extract characters from a fnt file to a CSV table.
+    """Extract characters from a FNT file to a CSV table.
 
     Optionally character graphics can also be extract to an image if available.
     Image format defaults to PNG.
@@ -40,17 +39,13 @@ def convert_fnt(
     with input_file.open("rb") as ifp:
         fnt = Fnt.decode(ifp)
 
-    with get_output_path(input_file, output_file, ".csv").open(
-        "w", encoding="utf-8", newline=""
-    ) as ofp:
+    with output_file.open("w", encoding="utf-8", newline="") as ofp:
         fnt.write_csv(ofp)
 
     if not extract_graphics:
         return
 
     if fnt.has_graphics():
-        fnt.write_image(columns, padding).save(
-            get_output_path(input_file, output_file, ".png")
-        )
+        fnt.write_image(columns, padding).save(output_file)
     else:
         cloup.echo("No graphics found. Not extracting graphics.", err=True)

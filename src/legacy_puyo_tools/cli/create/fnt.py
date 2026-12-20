@@ -13,9 +13,8 @@ from PIL import Image
 from legacy_puyo_tools.cli._argopts import (
     fnt_constraint,
     fnt_options,
-    get_output_path,
     input_argument,
-    output_option,
+    output_argument,
     padding_option,
 )
 from legacy_puyo_tools.formats._csv import CSV_TABLE_HEADER
@@ -34,19 +33,18 @@ class _FNTOpts(TypedDict):
 @input_argument(
     f"Path to CSV file with the following header: {','.join(CSV_TABLE_HEADER)}"
 )
-@output_option("Output file. Defaults to `INPUT_FILE`.fnt.")
+@output_argument("Path to the resulting FNT file.")
 @fnt_options()
 @fnt_constraint()
 @padding_option()
 def create_fnt(
-    input_file: Path, output_file: Path | None, padding: int, **kwargs: Unpack[_FNTOpts]
+    input_file: Path, output_file: Path, padding: int, **kwargs: Unpack[_FNTOpts]
 ) -> None:
-    """Create a fnt file from a CSV table containing character and width.
+    """Create a FNT file from a CSV table containing character and width.
 
     Able to create multiple versions used by the Nintendo DS, Wii, or the
     PlayStation Portable.
     """
-
     with input_file.open("r", encoding="utf-8", newline="") as ifp:
         fnt = Fnt.read_csv(
             ifp, font_height=kwargs["font_height"], font_width=kwargs["font_width"]
@@ -61,5 +59,5 @@ def create_fnt(
                 padding=padding,
             )
 
-    with get_output_path(input_file, output_file, ".fnt").open("wb") as out_fp:
-        fnt.encode(out_fp, version=kwargs["fnt_version"])
+    with output_file.open("wb") as ofp:
+        fnt.encode(ofp, version=kwargs["fnt_version"])

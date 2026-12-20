@@ -31,7 +31,7 @@ from legacy_puyo_tools.formats.base import (
     CharacterTable,
     FileFormat,
 )
-from legacy_puyo_tools.typing import MtxOffsetSize, MtxString
+from legacy_puyo_tools.typing import MtxString
 
 MTX_ENDIAN = "little"
 MTX_LENGTH_WORD_SIZE = 4
@@ -44,9 +44,6 @@ MTX32_OFFSET_WORD_SIZE = 4
 MTX64_IDENTIFIER = 16
 MTX64_IDENTIFIER_WORD_SIZE = 8
 MTX64_OFFSET_WORD_SIZE = 8
-
-
-_USE_64_BIT_OFFSET = 64
 
 
 @attrs.define
@@ -122,8 +119,8 @@ class Mtx(FileFormat):
 
         return cls(strings)
 
-    def encode(self, fp: BinaryIO, *, offset_size: MtxOffsetSize = 32) -> None:
-        if offset_size == _USE_64_BIT_OFFSET:
+    def encode(self, fp: BinaryIO, *, use_64_bit_offset: bool = False) -> None:
+        if use_64_bit_offset:
             offset_word_size = MTX64_OFFSET_WORD_SIZE
             offset_identifier = MTX64_IDENTIFIER
         else:

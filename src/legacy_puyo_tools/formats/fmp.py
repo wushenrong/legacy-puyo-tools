@@ -41,6 +41,7 @@ class Fmp(FileFormat):
     font: list[FmpCharacterGraphic]
     """List of character graphics whose indices matches the character it represents in
     the fpd."""
+
     font_size: FmpFontSize
     """The width and height of the graphics in pixels, either 8 or 14 pixels."""
 
