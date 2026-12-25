@@ -1,7 +1,7 @@
 # Installation
 
-Install [Python](https://www.python.org/), we support the last three current
-versions of Python, but the latest version is preferred.
+Install [Python](https://www.python.org/), we support the latest three current
+of Python, but the latest version is preferred.
 
 `legacy-puyo-tools` is published on PyPI. It is recommended to install external
 Python packages into a virtual environment so they do not conflict with each
@@ -12,33 +12,33 @@ Or create a virtual Python environment yourself by using
 [`virualenv`](https://virtualenv.pypa.io) or the built-in `venv` library, and
 use [`pip`](https://pip.pypa.io/en/stable/) to install packages.
 
-:::{tab} `pipx`
+::::{tab-set}
+
+:::{tab-item} `pipx`
 
 ```bash
 pipx install legacy-python-tools
-# Or to run the cli without installing legacy-python-tools
-pipx run legacy-python-tools
 ```
 
 :::
 
-:::{tab} `uv`
+:::{tab-item} `uv`
 
 ```bash
 uv tool install legacy-python-tools
-# Or to run the cli without installing legacy-python-tools
-uvx legacy-python-tools
 ```
 
 :::
 
-:::{tab} `pip`
+:::{tab-item} `pip`
 
 ```bash
 pip install -U legacy-python-tools
 ```
 
 :::
+
+::::
 
 ## GitHub Releases
 

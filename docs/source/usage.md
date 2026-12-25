@@ -3,33 +3,29 @@
 :::{todo} Create a more comprehensive usage page.
 :::
 
-First check you have the latest version of `legacy-puyo-tools`:
-
-```bash
-legacy-puyo-tools --version
-```
+Make sure you have the latest version of `legacy-puyo-tools`, since the
+`2026.12.20` release, the command line interface has changed.
 
 ## Convert
 
-To convert a format, use the `convert` sub-command and the format you want to
-convert.
+All commands that convert a format are prefixed with `convert-` followed by the
+format you want to convert.
 
-Example: `mtx` file to an editable XML file using a `fpd` file.
+Example: Converting a `mtx` file to an editable XML file using a `fpd` file.
 
 ```bash
-legacy-puyo-tools convert mtx --output custom_als.mtx --fpd puyo14.fpd als.xml
+convert-mtx --fpd puyo14.fpd custom_als.mtx als.xml
 ```
 
 ## Create
 
-To create a format, use the `create` sub-command and the format you want to
-create.
+All commands that create a format are prefixed with `create-` followed by the
+format you want to create.
 
 Example: Create a `fpd` file from a UTF-16 little-endian encoded text file.
 
 ```bash
-legacy-puyo-tools create fpd puyo14.txt
+create-fpd puyo14.txt puyo14.fpd
 ```
 
-You can use the `--help` flag to see what sub-commands and options are
-available.
+You can use the `--help` flag to see what options are available.

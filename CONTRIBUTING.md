@@ -36,8 +36,8 @@ Repeated offenses will result in a ban from contributing code.
 
 ### AI Policy
 
-As of 2026-12-18, there is no AI generated code in the codebase and **ALL** AI
-contributions will be rejected.
+As of 2026-12-18, there is no AI generated code in the codebase and **ANY**
+usage of AI in contributions will be rejected.
 
 ### Development environment
 
