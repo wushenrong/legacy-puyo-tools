@@ -2,7 +2,7 @@
 
 FNT is a file format that is used by Puyo Puyo!! 20th Anniversary to store
 characters used by the game and can optionally contain graphical data for each
-character. It is essentially the [FMP](fmp) and [FPD](fpd) file formats combined
+character. It is essentially the [FMP](./fmp) and [FPD](./fpd) file formats combined
 into one file format.
 
 FNT has three separate variants for the Nintendo DS, Nintendo Wii, and
@@ -66,7 +66,7 @@ specified as follows:
 -   -   4
     -   (H * W) / 2
     -   Optional character graphics data, uses the same bitmap format as the
-        [FMP file format](fmp).
+        [FMP file format](./fmp).
 
 :::
 

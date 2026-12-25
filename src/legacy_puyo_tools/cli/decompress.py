@@ -33,4 +33,4 @@ def decompress_lz11(input_file: Path, output_file: Path) -> None:
         if ifp.peek(4) == lz11.COMP_LZ11_MAGIC_NUMBER:
             ifp.read(4)
 
-        lz11.decompress_lz11(ifp, ofp)
+        lz11.decompress(ifp, ofp)

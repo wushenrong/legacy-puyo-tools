@@ -21,7 +21,7 @@ LZ11_MAGIC_NUMBER = b"\x11"
 COMP_LZ11_MAGIC_NUMBER = b"COMP"
 
 
-def decompress_lz11(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
+def decompress(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
     """Decompress a LZ11 compressed file.
 
     Args:

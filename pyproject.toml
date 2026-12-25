@@ -29,6 +29,7 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
+
   "Topic :: File Formats",
   "Topic :: Games/Entertainment :: Puzzle Games",
   "Topic :: Utilities",
@@ -247,11 +248,15 @@ copyright = "2025-%Y Samuel Wu and Contributors"
 extensions = [
   "myst_parser",
   "sphinx_design",
+  "sphinx.ext.autodoc",
+  "sphinx.ext.autosummary",
   "sphinx.ext.coverage",
   "sphinx.ext.duration",
   "sphinx.ext.extlinks",
   "sphinx.ext.intersphinx",
+  "sphinx.ext.napoleon",
   "sphinx.ext.todo",
+  "sphinx.ext.viewcode",
   "sphinx_copybutton",
   "sphinxext.opengraph",
 ]

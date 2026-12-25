@@ -7,9 +7,8 @@
 from typing import Literal, NewType
 
 import numpy as np
-import numpy.typing as npt
 
-type BitmapGraphic = npt.NDArray[np.bool]
+type BitmapGraphic = np.ndarray[tuple[int], np.dtype[np.bool]]
 """A 4 bits per pixel (4bpp), black and white, little-endian bitmap that stores the
 graphical data of a character. Pixels are stored row by row, in top-to-bottom and
 left-to-right order.
@@ -28,6 +27,7 @@ type TableFormat = Literal[FontFormat, "CSV"]
 # Fmp
 
 FmpCharacterGraphic = NewType("FmpCharacterGraphic", BitmapGraphic)
+"""A BitmapGraphic for the FMP format."""
 
 type FmpFontSize = Literal[8, 14]
 """The available font sizes that the fmp format supports in pixels."""
@@ -35,6 +35,7 @@ type FmpFontSize = Literal[8, 14]
 # Fnt
 
 FntCharacterGraphic = NewType("FntCharacterGraphic", BitmapGraphic)
+"""A BitmapGraphic for the FNT format."""
 
 type FntFormatVersion = Literal["PTE", "NDS", "GCIX", "GVRT", "PSP"]
 """The available format versions that the fnt supports.

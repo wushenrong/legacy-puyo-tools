@@ -31,7 +31,7 @@ def parse_4bpp_graphic(graphic_data: bytes, graphic_width: int) -> BitmapGraphic
 
         graphic.append(graphic_row)
 
-    return np.array(graphic, dtype=bool)
+    return np.array(graphic, dtype=np.bool)
 
 
 def write_4bpp_graphic(fp: BinaryIO, graphic: BitmapGraphic) -> None:
@@ -73,7 +73,7 @@ def parse_graphics_from_image[T: BitmapGraphic](
                     (col + 1) * graphic_width - padding,
                     (row + 1) * graphic_height - padding,
                 )),
-                dtype=bool,
+                dtype=np.bool,
             )
         )
         for row in range(hd)

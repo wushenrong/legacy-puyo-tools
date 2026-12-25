@@ -2,4 +2,4 @@
 #
 # SPDX-License-Identifier: MIT
 
-"""Formats that the older Puyo Puyo games uses."""
+"""File formats that the older Puyo Puyo games uses."""

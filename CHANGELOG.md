@@ -10,13 +10,20 @@ respectively.
 This project is still in development, expect **major breaking changes** over its
 lifetime.
 
+## Unreleased
+
+## Changed
+
+- Rename `decompress_lz11` to `decompress`.
+- Rewrite documentation and docstring.
+
 ## 2026-12-20
 
 ### Added
 
-- Support for 64-bit offsets for `mtx`.
-- Support for the `fnt` file format.
-- LZ11 compression algorithm for `fnt`.
+- Support for 64-bit offsets for MTX file format.
+- Support for the FNT file format.
+- LZ11 compression algorithm for FNT.
 
 ### Changed
 
@@ -41,8 +48,8 @@ lifetime.
 
 ### Added
 
-- Option to orient the `fmp` character graphics table in portrait or landscape.
-- Exceptions when Unicode characters is unable to encode to `fpd`.
+- Option to orient the FMP character graphics table in portrait or landscape.
+- Exceptions when Unicode characters is unable to encode to FPD.
 - Support for 3.14.
 
 ### Changed
@@ -57,7 +64,7 @@ lifetime.
 ### Removed
 
 - Methods that take in string paths to read and write files.
-- Option to specify the maximum width for `fmp` character graphics table.
+- Option to specify the maximum width for FMP character graphics table.
 - Support for Python 3.10 and 3.11.
 - The ability to run the tools using runpy or `python -m`.
 
@@ -66,8 +73,8 @@ lifetime.
 ### Changed
 
 - Moved sample data for tests into their own files.
-- Using an ordered bidirectional dictionary for `fpd`.
-- Allow duplicate entries in the `fpd` by mapping indexes to indexes.
+- Using an ordered bidirectional dictionary for FPD.
+- Allow duplicate entries in the FPD by mapping indexes to indexes.
 
 ## 2025.7.30
 
@@ -92,15 +99,15 @@ lifetime.
 
 ### Added
 
-- Conversion support for the `fmp` file format.
+- Conversion support for the FMP file format.
 
 ### Changed
 
 - Simplified file handling by taking in both a path and file-like object.
 - Renamed encode, decode, read, and write functions.
-- Change from `MIT` to `(MIT AND MIT-0)` for license expression.
+- Change from MIT to (MIT AND MIT-0) for license expression.
 - Switch to calendar versioning.
-- Use a bidirectional dictionary instead of a list for the `fpd` format.
+- Use a bidirectional dictionary instead of a list for the FPD file format.
 
 ### Removed
 
@@ -114,14 +121,14 @@ lifetime.
 
 ### Changed
 
-- Use `StringIO` for converting `mtx` to XML.
-- Reading `mtx` character entries correctly.
-- Read from file methods to read from path for `mtx`.
+- Use `StringIO` for converting MTX to XML.
+- Reading MTX character entries correctly.
+- Read from file methods to read from path for MTX.
 
 ### Removed
 
-- Pretty printing when converting `mtx` to XML.
-- Support for 64-bit `mtx` format that are on Switch, PS4, Xbox One, and PC.
+- Pretty printing when converting MTX to XML.
+- Support for 64-bit MTX file format that are on Switch, PS4, Xbox One, and PC.
 
 ## 0.2.0 - 2025-07-18
 
@@ -143,7 +150,7 @@ lifetime.
 ### Added
 
 - Installation, usage, and supported games sections in README.md.
-- Information about the `fmp` file format (#2).
+- Information about the FMP file format (#2).
 
 ### Changed
 
@@ -156,5 +163,5 @@ lifetime.
 
 ### Added
 
-- Basic extraction support for the `mtx` format.
-- Full conversion support for the `fpd` format.
+- Basic extraction support for the MTX file format.
+- Full conversion support for the FPD file format.

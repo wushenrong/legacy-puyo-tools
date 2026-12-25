@@ -2,7 +2,7 @@
 
 FMP is a file format that is used by the Nintendo DS versions of Puyo Puyo! 15th
 Anniversary and Puyo Puyo 7 to store the graphical data of characters that are
-listed in the [`fpd` file](fpd). It stores 4 bits per pixel bitmap images that
+listed in the [FPD file](./fpd). It stores 4 bits per pixel bitmap images that
 are either 14x14 pixels (in puyo14.fmp and test.fmp) or 8x8 pixels
 (in puyo8.fmp).
 

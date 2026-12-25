@@ -23,6 +23,8 @@ formats/index
     :maxdepth: 2
     :caption: Development Reference
 
+api
+
 develop/contributing
 develop/code_of_conduct
 develop/changelog

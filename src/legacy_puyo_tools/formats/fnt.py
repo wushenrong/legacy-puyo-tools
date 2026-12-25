@@ -73,6 +73,8 @@ FNT_PSP_IDENTIFIER_LENGTH = 11
 
 @attrs.define
 class FntCharacter:
+    """A FNT character entry."""
+
     graphic: FntCharacterGraphic | None
     width: int
 
@@ -100,7 +102,7 @@ class Fnt(FileFormat, CharacterTable):
         return (
             character.graphic
             if character.graphic is not None
-            else FntCharacterGraphic(np.zeros(self.graphic_size, dtype=bool))
+            else FntCharacterGraphic(np.zeros(self.graphic_size, dtype=np.bool))
         )
 
     def has_graphics(self) -> bool:
