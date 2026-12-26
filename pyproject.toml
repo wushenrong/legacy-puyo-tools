@@ -88,7 +88,7 @@ test = [
   "pytest-datadir>=1.8",
   "pytest-regressions[image]>=3",
 ]
-type = [ "pyrefly>=1.5", "types-lxml>=2025.3", { include-group = "test" } ]
+type = [ "pyright>=1.1.414", "types-lxml>=2025.3", { include-group = "test" } ]
 docs = [
   "furo>=2025.12.19",
   "myst-parser>=5.2.1",
@@ -151,11 +151,6 @@ table_format = "short"
 sub_table_spacing = "\n"
 separate_root_table = "\n\n"
 expand_tables = [ "project", "tool.ruff", "tool.sphinx-pyproject", "tool.tox" ]
-
-
-[tool.pyrefly]
-project-includes = [ "src", "tests" ]
-infer-with-first-use = false
 
 
 [tool.pyright]
@@ -225,7 +220,7 @@ runner = "uv-venv-lock-runner"
 description = "Run type checker"
 base_python = "3.12"
 dependency_groups = [ "type" ]
-commands = [ [ "pyrefly", "check" ] ]
+commands = [ [ "pyright", "src", "tests" ] ]
 
 [tool.tox.env_run_base]
 runner = "uv-venv-lock-runner"
