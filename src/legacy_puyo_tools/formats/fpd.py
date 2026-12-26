@@ -4,7 +4,7 @@
 
 """Fpd conversion tool for older Puyo games.
 
-This module supports the encoding and decoding of the fpd file format used by Puyo Puyo!
+This module supports the encoding and decoding of the FPD file format used by Puyo Puyo!
 15th Anniversary and Puyo Puyo 7.
 """
 
@@ -26,54 +26,34 @@ from legacy_puyo_tools.formats.base import (
 )
 
 FPD_CHARACTER_ENTRY_FORMAT = "<HB"
-"""The format of a fpd character entry. Two bytes for character's Unicode code point and
-one byte for character width."""
+"""The format of a FPD character entry. Two bytes for the character's Unicode code point
+and one byte for character width."""
 
 
 @attrs.frozen
 class FpdCharacter:
-    """A fpd character entry.
-
-    A fpd character is a binary entry that is 3 bytes long and formatted as follows
-    `XX XX YY`. Where `XX XX` is the character's Unicode code point in little-endian and
-    `YY` is the width of the character. Or the following struct:
-
-    ```
-    {
-        char16_t character;
-        uint8_t width;
-    }
-    ```
-
-    The character encoding can be considered to be UTF-16 little-endian. However, the
-    `fpd` only can only store characters from the Basic Multilingual Plane or `U+0000`
-    to `U+FFFF` due to the format having a fixed width of 16 bits per code point. So it
-    is more accurately to say the encoding is the older UCS-2, the predecessor to
-    UTF-16.
-    """
+    """FNT character entry."""
 
     code_point: str
-    """A string that stores a single character."""
+    """A string that stores a single character that is in the Basic Multilingual Plane."""
 
     width: int = attrs.field(default=0x0, eq=False)
-    """How wide should the character be, only used in the Nintendo DS versions of the
-    games."""
+    """Width of the character, only used in the Nintendo DS versions of the games."""
 
     def __str__(self) -> str:
         """Return the underlying character as a string."""
         return self.code_point
 
     def encode(self) -> bytes:
-        """Encode the character to a fpd character entry.
+        """Encode the character to a FPD character entry.
 
         Returns:
             The character's Unicode code point in little-endian and its width.
 
-
         Raises:
             UnicodeEncodeError:
-                The character is not in the Basic Multilingual Plane, or a code point
-                from `U+0000` to `U+FFFF`.
+                The character is not in the Basic Multilingual Plane (``U+0000`` to
+                ``U+D7FF``).
         """
         try:
             return struct.pack(
@@ -85,25 +65,24 @@ class FpdCharacter:
                 self.code_point,
                 0,
                 1,
-                "Character is not in the BMP or a code point from U+0000 to U+FFFF",
+                "Character is not in the BMP (U+0000 to U+67FF)",
             ) from e
 
 
 @attrs.define
 class Fpd(FileFormat, CharacterTable):
-    """A fpd character table.
+    """The FPD file format.
 
-    The fpd stores a character table in which each entry is placed right next to each
-    other and the indices is offset by multiples of `0x03`. I.e. The 1st character is at
-    index `0x00`, the 2nd character is at index `0x03`, the 3rd character is at index
-    `0x06`, etc.
+    FPD is a file format that stores the available characters that can be used by a Puyo
+    game, mainly used by the Nintendo DS versions of Puyo Puyo! 15th Anniversary and
+    Puyo Puyo 7.
     """
 
     entries: OrderedBidict[int, int | FpdCharacter]
-    """A ordered bidirectional dictionary of fpd character entries."""
+    """A ordered bidirectional dictionary of FPD character entries."""
 
     def __getitem__(self, index: int) -> str:
-        """Return a character from the fpd character table."""
+        """Return a character from the FPD character table."""
         character = self.entries[index]
 
         while isinstance(character, int):
@@ -112,7 +91,7 @@ class Fpd(FileFormat, CharacterTable):
         return str(character)
 
     def __str__(self) -> str:
-        """Return all of the characters in the fpd character table as a string."""
+        """Return all of the characters in the FPD character table as a string."""
         with StringIO() as string_buffer:
             for character in self.entries.inverse:
                 while isinstance(character, int):
@@ -123,24 +102,24 @@ class Fpd(FileFormat, CharacterTable):
             return string_buffer.getvalue()
 
     def get_index(self, character: str) -> int:
-        """Return the index of a character from the fpd character table."""
+        """Return the index of a character from the FPD character table."""
         return self.entries.inverse[FpdCharacter(character)]
 
     @classmethod
     def decode(cls, fp: BinaryIO) -> Fpd:
-        """Decode fpd character table from a file-like object.
+        """Decode a FPD file from a file-like object.
 
         Arguments:
             fp:
-                A file-like object in binary mode containing a fpd character table.
+                A file-like object in binary mode that is pointing to a FPD file.
 
         Returns:
-            A fpd character table.
+            A FPD character table.
 
         Raises:
             FileFormatError:
-                The given fpd character table contains entries that does not conform to
-                the fpd character format.
+                The given FPD file contains entries that does not conform to the FPD
+                file format.
         """
         character_table: OrderedBidict[int, int | FpdCharacter] = OrderedBidict()
 
@@ -148,8 +127,8 @@ class Fpd(FileFormat, CharacterTable):
             fpd_characters = struct.iter_unpack(FPD_CHARACTER_ENTRY_FORMAT, fp.read())
         except struct.error as e:
             raise FileFormatError(
-                "The given fpd character table contains entries that does not "
-                "conform to the fpd character format."
+                "The given FPD file contains entries that does not conform to the FPD "
+                "file format."
             ) from e
 
         for i, (code_point, width) in enumerate(fpd_characters):
@@ -166,17 +145,17 @@ class Fpd(FileFormat, CharacterTable):
         return cls(character_table)
 
     def encode(self, fp: BinaryIO) -> None:
-        """Encode the fpd character table to a file-like object.
+        """Encode the FPD file format to a file-like object.
 
         Arguments:
             fp:
-                The file-like object in binary mode that fpd character table will be
-                encoded to.
+                The file-like object in binary mode that is pointing to a file that will
+                contain the FMP data.
 
         Raises:
             FileFormatError:
-                A character in the fpd character table cannot be encoded to fmp because
-                the character is not in the Basic Multilingual Plane.
+                A character in the FPD file cannot be encoded to a FPD character entry
+                because the character is not in the BMP (``U+0000`` to ``U+D7FF``).
         """
         for character in self.entries.inverse:
             while isinstance(character, int):
@@ -186,20 +165,20 @@ class Fpd(FileFormat, CharacterTable):
                 fp.write(character.encode())
             except UnicodeEncodeError as e:
                 raise FileFormatError(
-                    f"Character '{character}' cannot be encoded to fpd"
+                    f"Character '{character}' cannot be encoded to FPD"
                 ) from e
 
     @classmethod
     def read_csv(cls, fp: TextIO) -> Fpd:
-        """Read a formatted fpd character table from a CSV file.
+        """Read a formatted FPD character table from a CSV file.
 
         Arguments:
             fp:
-                A file-like object in text mode to a CSV file that has a list of
-                characters and widths.
+                A file-like object in text mode that is pointing to a CSV file
+                containing a list of characters and widths.
 
         Returns:
-            A fpd character table.
+            A FPD character table.
         """
         character_table: OrderedBidict[int, int | FpdCharacter] = OrderedBidict()
 
@@ -221,11 +200,12 @@ class Fpd(FileFormat, CharacterTable):
         return cls(character_table)
 
     def write_csv(self, fp: TextIO) -> None:
-        """Write the fpd character table to a file-like object.
+        """Write the FPD character table to a file-like object pointing to a CSV file.
 
         Arguments:
             fp:
-                The file-like object to write the character table as a CSV file.
+                The file-like object that is pointing to a file that will contain the
+                FPD character table as a CSV file.
         """
         csv_writer = csv.DictWriter(fp, CSV_TABLE_HEADER)
 

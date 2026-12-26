@@ -73,14 +73,20 @@ FNT_PSP_IDENTIFIER_LENGTH = 11
 
 @attrs.define
 class FntCharacter:
-    """A FNT character entry."""
+    """FNT character entry."""
 
     graphic: FntCharacterGraphic | None
-    width: int
+    """Optional character graphics data, uses the same bitmap format as
+    :py:class:`legacy_puyo_tools.formats.Fmp`."""
+
+    width: int = attrs.field(default=0x0, eq=False)
+    """Width of the character, only used in the Nintendo DS versions of the games."""
 
 
 @attrs.define
 class Fnt(FileFormat, CharacterTable):
+    """The FNT file format."""
+
     font: OrderedDict[str, FntCharacter]
     font_height: int
     font_width: int

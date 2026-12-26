@@ -4,8 +4,8 @@
 
 """Fmp conversion tool for older Puyo games.
 
-This module supports the encoding and decoding of the fmp file format in tandem with the
-fpd file format to show characters in Puyo Puyo! 15th Anniversary and Puyo Puyo 7.
+This module supports the encoding and decoding of the FMP file format in tandem with the
+FPD file format to show characters in Puyo Puyo! 15th Anniversary and Puyo Puyo 7.
 """
 
 from __future__ import annotations
@@ -31,38 +31,37 @@ from legacy_puyo_tools.typing import FmpCharacterGraphic, FmpFontSize
 
 @attrs.define
 class Fmp(FileFormat):
-    """A fmp character graphics table.
+    """The FMP file format.
 
-    The fmp stores a bitmap graphic table in which each graphic correspond to a
-    character entry in the fpd character table and it is stored right next to each other
-    in the file.
+    FMP is a file format that stores the graphical data of characters that are
+    listed in the :py:class:`legacy_puyo_tools.formats.Fpd` format.
     """
 
     font: list[FmpCharacterGraphic]
     """List of character graphics whose indices matches the character it represents in
-    the fpd."""
+    the FPD."""
 
     font_size: FmpFontSize
     """The width and height of the graphics in pixels, either 8 or 14 pixels."""
 
     @classmethod
     def decode(cls, fp: BinaryIO, *, font_size: FmpFontSize = 14) -> Fmp:
-        """Decode fmp character graphics table from a file-like object.
+        """Decode a FMP file from a file-like object.
 
         Arguments:
             fp:
-                A file-like object in binary mode containing a fpd character table.
+                A file-like object in binary mode pointing to a FPD file.
             font_size:
-                The size of the character graphics in pixels, defaults to `14`.
+                The size of the character graphics in pixels.
 
         Returns:
-            A fmp character graphics table.
+            A FMP character graphics table.
 
         Raises:
             io.UnsupportedOperation:
                 The file handler does not support seek operations.
             FileFormatError:
-                The size of the fmp is not correct for the given font size.
+                The size of the FMP is not correct for the given font size.
         """
         if not fp.seekable():
             raise io.UnsupportedOperation(
@@ -76,7 +75,7 @@ class Fmp(FileFormat):
 
         if fp.seek(0, os.SEEK_END) % graphic_size != 0:
             raise FileFormatError(
-                "The size of the fmp is incorrect for the given font size."
+                "The size of the FMP is incorrect for the given font size."
             )
 
         fp.seek(0)
@@ -91,11 +90,11 @@ class Fmp(FileFormat):
         return cls(graphics, font_size)
 
     def encode(self, fp: BinaryIO) -> None:
-        """Encode the fmp character graphics table to a file-like object.
+        """Encode the FMP format to a file-like object.
 
         Arguments:
-            fp: The file-like object in binary mode that fmp character graphics table
-                will be encoded to.
+            fp: The file-like object in binary mode pointing to a file that will
+            contain the FMP data.
         """
         for graphic in self.font:
             write_4bpp_graphic(fp, graphic.reshape(-1))
@@ -108,19 +107,19 @@ class Fmp(FileFormat):
         font_size: FmpFontSize = 14,
         padding: int = 1,
     ) -> Fmp:
-        """Write the fmp character graphics table from a Pillow `Image` to fmp.
+        """Create a FMP format from a Pillow image.
 
         Arguments:
             im:
-                An `Image` object from the Pillow library, non-black and white images
-                will be converted using Pillow's default dithering options.
+                A Pillow image, non-black and white images will be converted
+                using Pillow's default dithering options.
             font_size:
-                The size of the character graphics in pixels, defaults to `14`.
+                The size of the character graphics in pixels.
             padding:
-                The amount of padding around the characters in pixels, defaults to `1`.
+                The amount of padding around the characters in pixels.
 
         Returns:
-            A fmp character graphics table.
+            An FMP format that contains character graphics from the image object.
         """
         return cls(
             parse_graphics_from_image(
@@ -134,7 +133,7 @@ class Fmp(FileFormat):
         columns: int,
         padding: int,
     ) -> Image.Image:
-        """Write the fmp character graphics table to a Pillow Image.
+        """Create a Pillow image from the FMP format.
 
         Arguments:
             padding:
@@ -143,7 +142,7 @@ class Fmp(FileFormat):
                 The number of columns per row.
 
         Returns:
-            An image object that contains the fmp character graphics table.
+            An image object that contains character graphics in the FMP format.
         """
         return write_graphics_to_image(
             self.font, self.font_size, self.font_size, columns, padding

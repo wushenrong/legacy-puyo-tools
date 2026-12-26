@@ -14,8 +14,7 @@ from PIL import Image
 from legacy_puyo_tools.typing import BitmapGraphic
 
 BITS_PER_PIXEL = 4
-BITS_PER_BYTE = 8
-PIXELS_PER_BYTE = BITS_PER_BYTE // BITS_PER_PIXEL
+PIXELS_PER_BYTE = 2
 
 
 def parse_4bpp_graphic(graphic_data: bytes, graphic_width: int) -> BitmapGraphic:

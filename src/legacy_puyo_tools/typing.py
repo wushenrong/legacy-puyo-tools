@@ -9,18 +9,21 @@ from typing import Literal, NewType
 import numpy as np
 
 type BitmapGraphic = np.ndarray[tuple[int], np.dtype[np.bool]]
-"""A 4 bits per pixel (4bpp), black and white, little-endian bitmap that stores the
+"""A 4 bits per pixel, black and white, little-endian bitmap that stores the
 graphical data of a character. Pixels are stored row by row, in top-to-bottom and
 left-to-right order.
 
 This is a numpy type, use numpy functions and operation to not have a performance
 degradation.
 
-You should use the more specific FmpCharacterGraphic or FntFormatVersion depending on
-which font graphics format you are using.
+You should use the more specific
+:py:class:`legacy_puyo_tools.typing.FmpCharacterGraphic` or
+:py:class:`legacy_puyo_tools.typing.FntCharacterGraphic` depending on which font
+graphics format you are using.
 """
 
 type FontFormat = Literal["FNT", "FPD"]
+"""The available font formats that the MTX converter and creator can use to convert text."""
 
 type TableFormat = Literal[FontFormat, "CSV"]
 
