@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import csv
 import io
+import logging
 import os
 import struct
 from collections import OrderedDict
@@ -28,7 +29,7 @@ from legacy_puyo_tools.formats._graphics import (
     PIXELS_PER_BYTE,
     parse_4bpp_graphic,
     parse_graphics_from_image,
-    write_4bpp_graphic,
+    write_4bpp_graphics,
     write_graphics_to_image,
 )
 from legacy_puyo_tools.formats.base import (
@@ -69,6 +70,9 @@ FNT_WII_IDENTIFIER_LENGTH = 4
 
 FNT_PSP_IDENTIFIER = b"MIG.00.1PSP"
 FNT_PSP_IDENTIFIER_LENGTH = 11
+
+
+logger = logging.getLogger("legacy_puyo_tools.formats")
 
 
 @attrs.define
@@ -117,6 +121,8 @@ class Fnt(FileFormat, CharacterTable):
 
     @classmethod
     def decode(cls, fp: BinaryIO) -> Fnt:
+        logger.info("Decoding FNT file: %s", fp.name)
+
         if not fp.seekable():
             raise io.UnsupportedOperation(
                 "Unable to perform seek operations on the file handler."
@@ -128,7 +134,7 @@ class Fnt(FileFormat, CharacterTable):
 
         if magic_number != FNT_MAGIC_NUMBER:
             raise FileFormatError(
-                "The given magic number shows that the given data is not a fnt.\n"
+                "The given magic number shows that the given data is not a FNT file.\n"
                 f"Expected: {FNT_MAGIC_NUMBER}\nActual: {magic_number}"
             )
 
@@ -143,24 +149,30 @@ class Fnt(FileFormat, CharacterTable):
 
                 # The fnt might be created by Puyo Text Editor without an identifier
                 if fp.read(FNT_PSP_IDENTIFIER_LENGTH) != FNT_PSP_IDENTIFIER:
+                    logger.debug("FNT file is created by Puyo Text Editor")
                     fnt_length = fp.seek(0, os.SEEK_END)
+                else:
+                    logger.debug("FNT file is a PlayStation Portable FNT file")
+            else:
+                logger.debug("FNT file is a Nintendo WII FNT file")
 
             if fnt_length != FNT_HEADER_LENGTH + (
                 character_length * (FNT_CHARACTER_ENTRY_FORMAT_LENGTH)
             ):
                 raise FileFormatError(
-                    "The size of the fnt is incorrect based on the fnt version"
+                    "The size of the FNT file is incorrect based on the FNT version"
                 )
 
             fp.seek(FNT_HEADER_LENGTH)
         else:
+            logger.debug("FNT file is a Nintendo DS FNT file")
             parse_graphics = True
 
             if fp.seek(0, os.SEEK_END) != FNT_HEADER_LENGTH + FNT_NDS_HEADER_LENGTH + (
                 character_length * (FNT_CHARACTER_ENTRY_FORMAT_LENGTH + graphic_size)
             ):
                 raise FileFormatError(
-                    "The size of the fnt is incorrect based on the fnt version"
+                    "The size of the FNT file is incorrect based on the FNT version"
                 )
 
             fp.seek(FNT_HEADER_LENGTH + FNT_NDS_HEADER_LENGTH)
@@ -183,9 +195,20 @@ class Fnt(FileFormat, CharacterTable):
 
             character_table[chr(code_point)] = FntCharacter(graphic, width)
 
+        logger.info(
+            "Completed decoding FNT file",
+            extra={"font_height": font_height, "font_width": font_width},
+        )
+
         return cls(character_table, font_height, font_width)
 
     def encode(self, fp: BinaryIO, *, version: FntFormatVersion = "PTE") -> None:
+        logger.info(
+            "Encoding FNT character table to file: %s",
+            fp.name,
+            extra={"fnt_version": version},
+        )
+
         fp.write(
             struct.pack(
                 FNT_HEADER_FORMAT,
@@ -199,6 +222,8 @@ class Fnt(FileFormat, CharacterTable):
         write_graphics = False
 
         if version == "NDS" or (version == "PTE" and self.has_graphics()):
+            logger.info("Writing characters graphics to FNT file")
+
             write_graphics = True
             fp.write(FNT_NDS_IDENTIFIER)
 
@@ -214,16 +239,14 @@ class Fnt(FileFormat, CharacterTable):
             )
 
             if write_graphics:
-                write_4bpp_graphic(fp, self._get_fnt_graphics(character))
+                write_4bpp_graphics(fp, self._get_fnt_graphics(character))
 
         if version == "PSP":
             fp.write(FNT_PSP_IDENTIFIER)
-            return
-
-        encoded_version = version.encode()
-
-        if encoded_version in FNT_WII_IDENTIFIER:
+        elif (encoded_version := version.encode()) in FNT_WII_IDENTIFIER:
             fp.write(encoded_version)
+
+        logger.info("Completed encoding FNT character table to file: %s", fp.name)
 
     @classmethod
     def read_csv(
@@ -233,6 +256,12 @@ class Fnt(FileFormat, CharacterTable):
         font_height: int = 11,
         font_width: int = 16,
     ) -> Fnt:
+        logger.info(
+            "Reading FNT character table from CSV file %s",
+            fp.name,
+            extra={"font_height": font_height, "font_width": font_width},
+        )
+
         if font_width % 2 != 0:
             raise ValueError(
                 "The font width of the external font needs to be a multiples of 2."
@@ -245,6 +274,8 @@ class Fnt(FileFormat, CharacterTable):
 
             character_table[code_point] = FntCharacter(None, int(width, base=16))
 
+        logger.info("Completed reading FNT character table from CSV file: %s", fp.name)
+
         return cls(
             character_table,
             font_height,
@@ -252,6 +283,8 @@ class Fnt(FileFormat, CharacterTable):
         )
 
     def write_csv(self, fp: TextIO) -> None:
+        logger.info("Writing FNT character table to CSV file: %s", fp.name)
+
         csv_writer = csv.DictWriter(fp, CSV_TABLE_HEADER)
 
         csv_writer.writeheader()
@@ -264,6 +297,8 @@ class Fnt(FileFormat, CharacterTable):
             for code_point, character in self.font.items()
         ])
 
+        logger.info("Completed writing FNT character table to CSV file: %s", fp.name)
+
     def add_graphics(
         self,
         im: Image.Image,
@@ -272,6 +307,15 @@ class Fnt(FileFormat, CharacterTable):
         font_width: int = 16,
         padding: int = 1,
     ) -> None:
+        logger.info(
+            "Adding graphics to the FNT",
+            extra={
+                "font_height": font_height,
+                "font_width": font_width,
+                "padding": padding,
+            },
+        )
+
         characters = list(self.font)
 
         graphics = parse_graphics_from_image(
@@ -281,11 +325,18 @@ class Fnt(FileFormat, CharacterTable):
         for character, graphic in zip(characters, graphics, strict=True):
             self.font[character].graphic = graphic
 
+        logger.info("Completed adding graphics to the FNT")
+
     def write_image(
         self,
         columns: int,
         padding: int,
     ) -> Image.Image:
+        logger.info(
+            "Writing character graphics table from the FNT to image",
+            extra={"columns": columns, "padding": padding},
+        )
+
         return write_graphics_to_image(
             [self._get_fnt_graphics(character) for character in self.font.values()],
             self.font_height,

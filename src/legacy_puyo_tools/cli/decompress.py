@@ -24,13 +24,14 @@ def app() -> None:
 @app.command(name="lz11")
 @input_argument("Path to a LZ11 compressed file.")
 @output_argument("Output file. Defaults to ")
-def decompress_lz11(input_file: Path, output_file: Path) -> None:
+@cloup.option("comp", help="Decompress a LZ11 file with a COMP header.", is_flag=True)
+def decompress_lz11(input_file: Path, output_file: Path, comp: bool) -> None:
     """Decompress a LZ11 compressed file."""
     with (
         input_file.open("rb") as ifp,
         output_file.open("wb+") as ofp,
     ):
-        if ifp.peek(4) == lz11.COMP_LZ11_MAGIC_NUMBER:
-            ifp.read(4)
-
-        lz11.decompress(ifp, ofp)
+        if comp:
+            lz11.decompress_comp(ifp, ofp)
+        else:
+            lz11.decompress_lz11(ifp, ofp)

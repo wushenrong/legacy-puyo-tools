@@ -14,11 +14,11 @@ lifetime.
 
 ## Added
 
-- Logging to file support.
+- Logging support.
+- Moved COMP decompression out of the CLI into the `lz11` module.
 
 ## Changed
 
-- Rename `decompress_lz11` to `decompress`.
 - Rewrite documentation and docstring.
 - Mark `BitmapGraphics` as a 2D matrix.
 - Fix the `columns` options as a required option for the convert commands.

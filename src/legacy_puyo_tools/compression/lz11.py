@@ -8,6 +8,7 @@
 """LZ11, LZSS-based compression algorithm used by Nintendo on the DS and 3DS."""
 
 import io
+import logging
 from os import SEEK_END
 from typing import BinaryIO
 
@@ -20,15 +21,43 @@ DECOMPRESSION_SIZE_ENDIAN = "little"
 LZ11_MAGIC_NUMBER = b"\x11"
 COMP_LZ11_MAGIC_NUMBER = b"COMP"
 
+logger = logging.getLogger("legacy_puyo_tools.compression")
 
-def decompress(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
+
+def decompress_comp(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
+    """Decompress a COMP compressed file using LZ11.
+
+    Args:
+        in_fp:
+            The file handler that points to the COMP compressed file.
+        out_fp:
+            The file handler that points the resulting uncompressed file.
+
+    Raises:
+        DecompressionError:
+            The input file is not a COMP compressed file.
+    """
+    logger.info(
+        "Decompressing LZ11 with COMP header file %s to %s", in_fp.name, out_fp.name
+    )
+
+    if in_fp.read(4) != COMP_LZ11_MAGIC_NUMBER:
+        raise DecompressionError(
+            "The input file is not a COMP compressed file.",
+            "COMP_LZ11",
+        )
+
+    decompress_lz11(in_fp, out_fp)
+
+
+def decompress_lz11(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
     """Decompress a LZ11 compressed file.
 
     Args:
         in_fp:
-            The file handler of the LZ11 compressed file.
+            The file handler that points to the LZ11 compressed file.
         out_fp:
-            The file handler of the outgoing uncompressed data stream.
+            The file handler that points the resulting uncompressed file.
 
     Raises:
         io.UnsupportedOperation:
@@ -38,6 +67,8 @@ def decompress(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
         DecompressionError:
             The decompressed file size is not the same as the expected file size.
     """
+    logger.info("Decompressing %s to %s using LZ11", in_fp.name, out_fp.name)
+
     if not in_fp.seekable() or not out_fp.readable():
         raise io.UnsupportedOperation(
             "Unable to perform seek or read operations on the file handlers."
@@ -55,6 +86,8 @@ def decompress(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
         if decompressed_size_indicator != 0
         else int.from_bytes(in_fp.read(4), DECOMPRESSION_SIZE_ENDIAN)
     )
+
+    logger.info("Total decompressed size: %d", decompressed_size)
 
     def read_byte() -> int:
         return int.from_bytes(in_fp.read(1))
@@ -105,7 +138,10 @@ def decompress(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
 
             total_written = out_fp.tell()
 
+            logger.debug("Total bytes decompressed: %d", total_written)
+
             if total_written >= decompressed_size:
+                logger.info("Completed decompressing LZ11 file: %s", in_fp.name)
                 break
 
             flag <<= 1

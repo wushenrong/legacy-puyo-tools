@@ -11,6 +11,7 @@ This module supports the encoding and decoding of the FPD file format used by Pu
 from __future__ import annotations
 
 import csv
+import logging
 import struct
 from io import StringIO
 from typing import BinaryIO, TextIO
@@ -28,6 +29,8 @@ from legacy_puyo_tools.formats.base import (
 FPD_CHARACTER_ENTRY_FORMAT = "<HB"
 """The format of a FPD character entry. Two bytes for the character's Unicode code point
 and one byte for character width."""
+
+logger = logging.getLogger("legacy_puyo_tools.formats")
 
 
 @attrs.frozen
@@ -121,6 +124,8 @@ class Fpd(FileFormat, CharacterTable):
                 The given FPD file contains entries that does not conform to the FPD
                 file format.
         """
+        logger.info("Decoding FPD file: %s", fp.name)
+
         character_table: OrderedBidict[int, int | FpdCharacter] = OrderedBidict()
 
         try:
@@ -142,6 +147,8 @@ class Fpd(FileFormat, CharacterTable):
             else:
                 character_table.put(i, code_point)
 
+        logger.info("Completed decoding FPD file: %s", fp.name)
+
         return cls(character_table)
 
     def encode(self, fp: BinaryIO) -> None:
@@ -157,6 +164,8 @@ class Fpd(FileFormat, CharacterTable):
                 A character in the FPD file cannot be encoded to a FPD character entry
                 because the character is not in the BMP (``U+0000`` to ``U+D7FF``).
         """
+        logger.info("Encoding FPD character to file: %s", fp.name)
+
         for character in self.entries.inverse:
             while isinstance(character, int):
                 character = self.entries[character]  # ruff: ignore[redefined-for-or-with-target]
@@ -167,6 +176,8 @@ class Fpd(FileFormat, CharacterTable):
                 raise FileFormatError(
                     f"Character '{character}' cannot be encoded to FPD"
                 ) from e
+
+        logger.info("Completed encoding FPD character table to file: %s", fp.name)
 
     @classmethod
     def read_csv(cls, fp: TextIO) -> Fpd:
@@ -180,6 +191,8 @@ class Fpd(FileFormat, CharacterTable):
         Returns:
             A FPD character table.
         """
+        logger.info("Reading FPD character table from CSV file %s", fp.name)
+
         character_table: OrderedBidict[int, int | FpdCharacter] = OrderedBidict()
 
         for i, entry in enumerate(get_csv_reader(fp)):
@@ -197,6 +210,8 @@ class Fpd(FileFormat, CharacterTable):
             else:
                 character_table.put(i, fpd_character)
 
+        logger.info("Completed reading FPD character table from CSV file: %s", fp.name)
+
         return cls(character_table)
 
     def write_csv(self, fp: TextIO) -> None:
@@ -207,6 +222,8 @@ class Fpd(FileFormat, CharacterTable):
                 The file-like object that is pointing to a file that will contain the
                 FPD character table as a CSV file.
         """
+        logger.info("Writing FPD character table to CSV file: %s", fp.name)
+
         csv_writer = csv.DictWriter(fp, CSV_TABLE_HEADER)
 
         csv_writer.writeheader()
@@ -223,3 +240,5 @@ class Fpd(FileFormat, CharacterTable):
                     ),
                 )
             )
+
+        logger.info("Completed writing FPD character table to CSV file: %s", fp.name)

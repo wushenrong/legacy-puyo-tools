@@ -36,7 +36,6 @@ def extract_option() -> Callable[[Any], Any]:
     return graphics_options.option(
         "--extract-graphics",
         help="Extract character graphics if they are available.",
-        default=False,
         is_flag=True,
     )
 

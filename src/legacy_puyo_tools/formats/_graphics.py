@@ -4,6 +4,7 @@
 
 """Functions to convert font graphics to and from the fmp and fnt formats."""
 
+import logging
 from collections.abc import Callable, Sequence
 from math import ceil
 from typing import BinaryIO, NamedTuple
@@ -15,6 +16,9 @@ from legacy_puyo_tools.typing import BitmapGraphic
 
 BITS_PER_PIXEL = 4
 PIXELS_PER_BYTE = 2
+
+
+logger = logging.getLogger("legacy-puyo-tools.formats")
 
 
 class _TableArgs(NamedTuple):
@@ -46,8 +50,10 @@ def parse_4bpp_graphic(graphic_data: bytes, graphic_width: int) -> BitmapGraphic
     return np.array(graphic, dtype=np.bool)
 
 
-def write_4bpp_graphic(fp: BinaryIO, graphic: BitmapGraphic) -> None:
-    for row in graphic:
+def write_4bpp_graphics(fp: BinaryIO, graphics: BitmapGraphic) -> None:
+    logger.debug("Writing character graphics to %s", fp.name)
+
+    for row in graphics:
         for col in range(0, row.size, PIXELS_PER_BYTE):
             # Swap byte order as FMP is little endian
             lower_nubble = row[col]
@@ -55,6 +61,8 @@ def write_4bpp_graphic(fp: BinaryIO, graphic: BitmapGraphic) -> None:
             byte = np.ubyte(upper_nibble << BITS_PER_PIXEL | lower_nubble)
 
             fp.write(byte.tobytes())
+
+    logger.debug("Completed writing character graphics to %s", fp.name)
 
 
 def _parse_graphics[T: BitmapGraphic](
@@ -95,6 +103,15 @@ def parse_graphics_from_image[T: BitmapGraphic](
     *,
     cast: Callable[[BitmapGraphic], T],
 ) -> list[T]:
+    logger.debug(
+        "Reading character graphics from image",
+        extra={
+            "font_height": font_height,
+            "font_width": font_width,
+            "padding": padding,
+        },
+    )
+
     if im.mode != "1":
         im = im.convert("1", dither=Image.Dither.NONE)
 
@@ -122,6 +139,16 @@ def write_graphics_to_image(
     width: int,
     padding: int,
 ) -> Image.Image:
+    logger.debug(
+        "Writing character graphics to image",
+        extra={
+            "font_height": font_height,
+            "font_width": font_width,
+            "columns": width,
+            "padding": padding,
+        },
+    )
+
     height = ceil(len(font) / width)
 
     graphic_height = font_height + (padding * 2)
@@ -135,5 +162,7 @@ def write_graphics_to_image(
                 Image.fromarray(np.pad(font[(row * width) + col], padding)),
                 (col * graphic_width, row * graphic_height),
             )
+
+    logger.debug("Completed writing character graphics to image")
 
     return image

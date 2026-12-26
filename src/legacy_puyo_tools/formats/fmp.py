@@ -11,6 +11,7 @@ FPD file format to show characters in Puyo Puyo! 15th Anniversary and Puyo Puyo 
 from __future__ import annotations
 
 import io
+import logging
 import os
 from typing import BinaryIO
 
@@ -22,11 +23,13 @@ from legacy_puyo_tools.formats._graphics import (
     PIXELS_PER_BYTE,
     parse_4bpp_graphic,
     parse_graphics_from_image,
-    write_4bpp_graphic,
+    write_4bpp_graphics,
     write_graphics_to_image,
 )
 from legacy_puyo_tools.formats.base import FileFormat
 from legacy_puyo_tools.typing import FmpCharacterGraphic, FmpFontSize
+
+logger = logging.getLogger("legacy_puyo_tools.formats")
 
 
 @attrs.define
@@ -63,6 +66,8 @@ class Fmp(FileFormat):
             FileFormatError:
                 The size of the FMP is not correct for the given font size.
         """
+        logger.info("Decoding FMP file: %s", fp.name, extra={"font_size": font_size})
+
         if not fp.seekable():
             raise io.UnsupportedOperation(
                 "Unable to perform seek operations on the file handler."
@@ -87,6 +92,8 @@ class Fmp(FileFormat):
                 FmpCharacterGraphic(parse_4bpp_graphic(graphic, graphic_width))
             )
 
+        logger.info("Completed decoding FMP file: %s", fp.name)
+
         return cls(graphics, font_size)
 
     def encode(self, fp: BinaryIO) -> None:
@@ -94,10 +101,14 @@ class Fmp(FileFormat):
 
         Arguments:
             fp: The file-like object in binary mode pointing to a file that will
-            contain the FMP data.
+            contain the FMP character table.
         """
+        logger.info("Encoding FMP character table to %s", fp.name)
+
         for graphic in self.font:
-            write_4bpp_graphic(fp, graphic)
+            write_4bpp_graphics(fp, graphic)
+
+        logger.info("Completed encoding FMP character table to %s", fp.name)
 
     @classmethod
     def read_image(
@@ -121,6 +132,8 @@ class Fmp(FileFormat):
         Returns:
             An FMP format that contains character graphics from the image object.
         """
+        logger.info("Reading FMP character graphics table from image")
+
         return cls(
             parse_graphics_from_image(
                 im, font_size, font_size, padding, cast=FmpCharacterGraphic
@@ -142,8 +155,13 @@ class Fmp(FileFormat):
                 The amount of padding around the characters in pixels.
 
         Returns:
-            An image object that contains character graphics in the FMP format.
+            An image object that contains character graphics from FMP format.
         """
+        logger.info(
+            "Writing FMP character graphics table to image",
+            extra={"columns": columns, "padding": padding},
+        )
+
         return write_graphics_to_image(
             self.font, self.font_size, self.font_size, columns, padding
         )
