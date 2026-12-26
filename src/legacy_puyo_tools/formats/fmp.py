@@ -97,7 +97,7 @@ class Fmp(FileFormat):
             contain the FMP data.
         """
         for graphic in self.font:
-            write_4bpp_graphic(fp, graphic.reshape(-1))
+            write_4bpp_graphic(fp, graphic)
 
     @classmethod
     def read_image(
@@ -123,7 +123,7 @@ class Fmp(FileFormat):
         """
         return cls(
             parse_graphics_from_image(
-                im, font_size, font_size, padding, FmpCharacterGraphic
+                im, font_size, font_size, padding, cast=FmpCharacterGraphic
             ),
             font_size,
         )
@@ -136,10 +136,10 @@ class Fmp(FileFormat):
         """Create a Pillow image from the FMP format.
 
         Arguments:
-            padding:
-                The amount of padding around the characters in pixels.
             columns:
                 The number of columns per row.
+            padding:
+                The amount of padding around the characters in pixels.
 
         Returns:
             An image object that contains character graphics in the FMP format.

@@ -7,6 +7,7 @@
 from pathlib import Path
 
 import cloup
+from cloup.constraints import If, require_one
 
 from legacy_puyo_tools.cli._argopts import (
     extract_option,
@@ -22,8 +23,9 @@ from legacy_puyo_tools.formats.fnt import Fnt
 @input_argument("Path to the FNT file containing character and graphics data.")
 @output_argument("Path the the resulting CSV file.")
 @extract_option()
-@padding_option()
 @table_options()
+@padding_option()
+@cloup.constraint(If("extract_graphics", require_one), ["columns"])
 def convert_fnt(
     input_file: Path,
     output_file: Path,

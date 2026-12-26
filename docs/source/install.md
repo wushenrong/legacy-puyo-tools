@@ -1,6 +1,6 @@
 # Installation
 
-Install [Python](https://www.python.org/), we support the latest three current
+Install [Python](https://www.python.org/), we support the three current versions
 of Python, but the latest version is preferred.
 
 `legacy-puyo-tools` is published on PyPI. It is recommended to install external

@@ -90,7 +90,6 @@ class Fnt(FileFormat, CharacterTable):
     font: OrderedDict[str, FntCharacter]
     font_height: int
     font_width: int
-    graphic_size: int
 
     def __getitem__(self, index: int) -> str:
         """Return a character from the fnt character table."""
@@ -108,7 +107,9 @@ class Fnt(FileFormat, CharacterTable):
         return (
             character.graphic
             if character.graphic is not None
-            else FntCharacterGraphic(np.zeros(self.graphic_size, dtype=np.bool))
+            else FntCharacterGraphic(
+                np.zeros((self.font_height, self.font_width), dtype=np.bool)
+            )
         )
 
     def has_graphics(self) -> bool:
@@ -182,7 +183,7 @@ class Fnt(FileFormat, CharacterTable):
 
             character_table[chr(code_point)] = FntCharacter(graphic, width)
 
-        return cls(character_table, font_height, font_width, graphic_size)
+        return cls(character_table, font_height, font_width)
 
     def encode(self, fp: BinaryIO, *, version: FntFormatVersion = "PTE") -> None:
         fp.write(
@@ -213,10 +214,7 @@ class Fnt(FileFormat, CharacterTable):
             )
 
             if write_graphics:
-                write_4bpp_graphic(
-                    fp,
-                    self._get_fnt_graphics(character).reshape(-1),
-                )
+                write_4bpp_graphic(fp, self._get_fnt_graphics(character))
 
         if version == "PSP":
             fp.write(FNT_PSP_IDENTIFIER)
@@ -251,7 +249,6 @@ class Fnt(FileFormat, CharacterTable):
             character_table,
             font_height,
             font_width,
-            font_height * font_width // PIXELS_PER_BYTE,
         )
 
     def write_csv(self, fp: TextIO) -> None:
@@ -278,7 +275,7 @@ class Fnt(FileFormat, CharacterTable):
         characters = list(self.font)
 
         graphics = parse_graphics_from_image(
-            im, font_height, font_width, padding, FntCharacterGraphic
+            im, font_height, font_width, padding, cast=FntCharacterGraphic
         )
 
         for character, graphic in zip(characters, graphics, strict=True):

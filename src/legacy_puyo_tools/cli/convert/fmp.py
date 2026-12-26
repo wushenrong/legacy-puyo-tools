@@ -23,8 +23,8 @@ from legacy_puyo_tools.typing import FmpFontSize
 @input_argument("Path to the FMP file containing graphics data.")
 @output_argument("Path to the resulting FMP file.")
 @fmp_options()
+@table_options(require_columns=True)
 @padding_option()
-@table_options()
 def convert_fmp(
     input_file: Path,
     output_file: Path,

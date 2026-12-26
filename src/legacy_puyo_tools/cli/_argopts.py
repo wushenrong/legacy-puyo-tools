@@ -5,7 +5,6 @@
 """Options that are used by the cli tools."""
 
 from collections.abc import Callable
-from pathlib import Path
 from typing import Any
 
 import cloup
@@ -16,7 +15,7 @@ def input_argument(help_text: str) -> Callable[[Any], Any]:
     return cloup.argument(
         "input_file",
         help=help_text,
-        type=cloup.Path(exists=True, path_type=Path, dir_okay=False),
+        type=cloup.file_path(exists=True),
     )
 
 
@@ -24,13 +23,34 @@ def output_argument(help_text: str) -> Callable[[Any], Any]:
     return cloup.argument(
         "output_file",
         help=help_text,
-        type=cloup.Path(dir_okay=False, writable=True, path_type=Path),
+        type=cloup.file_path(writable=True),
     )
 
 
 # Convert and create
 
 graphics_options = cloup.OptionGroup("Graphics Options")
+
+
+def extract_option() -> Callable[[Any], Any]:
+    return graphics_options.option(
+        "--extract-graphics",
+        help="Extract character graphics if they are available.",
+        default=False,
+        is_flag=True,
+    )
+
+
+def table_options(*, require_columns: bool = False) -> Callable[[Any], Any]:
+    return cloup.option_group(
+        "Character Table Options",
+        cloup.option(
+            "--columns",
+            help="The number of columns per row for the character graphics table.",
+            type=int,
+            required=require_columns,
+        ),
+    )
 
 
 def padding_option() -> Callable[[Any], Any]:
@@ -40,28 +60,6 @@ def padding_option() -> Callable[[Any], Any]:
         default=1,
         type=cloup.IntRange(0, 4),
         show_default=True,
-    )
-
-
-def extract_option() -> Callable[[Any], Any]:
-    return cloup.option(
-        "--extract-graphics",
-        help="Extract character graphics if they are available.",
-        default=False,
-        type=bool,
-        show_default=True,
-        group=graphics_options,
-    )
-
-
-def table_options() -> Callable[[Any], Any]:
-    return cloup.option_group(
-        "Character Table Options",
-        cloup.option(
-            "--columns",
-            help="The number of columns per row for the character graphics table.",
-            type=int,
-        ),
     )
 
 
@@ -93,7 +91,7 @@ def fnt_options() -> Callable[[Any], Any]:
         cloup.option(
             "--fnt-graphic",
             help="Path to the image file to add character graphics.",
-            type=cloup.Path(exists=True, dir_okay=False, path_type=Path),
+            type=cloup.file_path(exists=True),
         ),
         cloup.option(
             "--font-height",
@@ -136,7 +134,7 @@ def mtx_options() -> Callable[[Any], Any]:
         cloup.option(
             "--table",
             help="The file that contains the character table.",
-            type=cloup.Path(exists=True, dir_okay=False, path_type=Path),
+            type=cloup.file_path(exists=True),
             required=True,
         ),
         cloup.option(

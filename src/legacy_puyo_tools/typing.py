@@ -8,7 +8,7 @@ from typing import Literal, NewType
 
 import numpy as np
 
-type BitmapGraphic = np.ndarray[tuple[int], np.dtype[np.bool]]
+type BitmapGraphic = np.ndarray[tuple[int, int], np.dtype[np.bool]]
 """A 4 bits per pixel, black and white, little-endian bitmap that stores the
 graphical data of a character. Pixels are stored row by row, in top-to-bottom and
 left-to-right order.

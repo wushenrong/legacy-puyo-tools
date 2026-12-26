@@ -28,16 +28,16 @@ class _FileArgs(NamedTuple):
     output: str
 
 
-class _FmpCovertOpts(NamedTuple):
+class _FmpConvertOpts(NamedTuple):
     font_size: int
     columns: int
 
 
 @pytest.mark.parametrize(
-    ("files", "opts"),
+    ("args", "opts"),
     [
-        (_FileArgs("ark.fmp", "ark.png"), _FmpCovertOpts(14, 5)),
-        (_FileArgs("fusion.fmp", "fusion.png"), _FmpCovertOpts(8, 6)),
+        (_FileArgs("ark.fmp", "ark.png"), _FmpConvertOpts(14, 5)),
+        (_FileArgs("fusion.fmp", "fusion.png"), _FmpConvertOpts(8, 6)),
     ],
     ids=("ark_14", "fusion_8"),
 )
@@ -45,20 +45,20 @@ def test_fmp_conversion(
     image_regression: ImageRegressionFixture,
     tmp_path: Path,
     lazy_datadir: Path,
-    files: _FileArgs,
-    opts: _FmpCovertOpts,
+    args: _FileArgs,
+    opts: _FmpConvertOpts,
 ) -> None:
     """Test converting a fmp file."""
     cli_runner = CliRunner()
 
-    output_path = tmp_path / files.output
+    output_path = tmp_path / args.output
 
     input_arguments = [
         "--font-size",
         str(opts.font_size),
         "--columns",
         str(opts.columns),
-        str(lazy_datadir / "originals" / files.input),
+        str(lazy_datadir / "originals" / args.input),
         str(output_path),
     ]
 

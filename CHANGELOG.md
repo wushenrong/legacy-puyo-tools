@@ -12,10 +12,20 @@ lifetime.
 
 ## Unreleased
 
+## Added
+
+- Logging to file support.
+
 ## Changed
 
 - Rename `decompress_lz11` to `decompress`.
 - Rewrite documentation and docstring.
+- Mark `BitmapGraphics` as a 2D matrix.
+- Fix the `columns` options as a required option for the convert commands.
+
+## Removed
+
+- Support for Python 3.12.
 
 ## 2026-12-20
 
