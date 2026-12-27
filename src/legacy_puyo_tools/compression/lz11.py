@@ -5,14 +5,14 @@
 #
 # SPDX-License-Identifier: MIT
 
-"""LZ11, LZSS-based compression algorithm used by Nintendo on the DS and 3DS."""
+"""This module supports compression algorithms used by Nintendo on the DS and 3DS."""
 
 import io
 import logging
 from os import SEEK_END
 from typing import BinaryIO
 
-from legacy_puyo_tools.exceptions import DecompressionError
+from legacy_puyo_tools.compression import DecompressionError
 
 _BITS_IN_BYTES = 8
 
@@ -22,32 +22,6 @@ LZ11_MAGIC_NUMBER = b"\x11"
 COMP_LZ11_MAGIC_NUMBER = b"COMP"
 
 logger = logging.getLogger("legacy_puyo_tools.compression")
-
-
-def decompress_comp(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
-    """Decompress a COMP compressed file using LZ11.
-
-    Args:
-        in_fp:
-            The file handler that points to the COMP compressed file.
-        out_fp:
-            The file handler that points the resulting uncompressed file.
-
-    Raises:
-        DecompressionError:
-            The input file is not a COMP compressed file.
-    """
-    logger.info(
-        "Decompressing LZ11 with COMP header file %s to %s", in_fp.name, out_fp.name
-    )
-
-    if in_fp.read(4) != COMP_LZ11_MAGIC_NUMBER:
-        raise DecompressionError(
-            "The input file is not a COMP compressed file.",
-            "COMP_LZ11",
-        )
-
-    decompress_lz11(in_fp, out_fp)
 
 
 def decompress_lz11(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
@@ -64,7 +38,6 @@ def decompress_lz11(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
             Unable to perform seek or read operations on the file handlers.
         DecompressionError:
             The input file is not a LZ11 compressed file.
-        DecompressionError:
             The decompressed file size is not the same as the expected file size.
     """
     logger.info("Decompressing %s to %s using LZ11", in_fp.name, out_fp.name)
@@ -152,3 +125,29 @@ def decompress_lz11(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
             f"Expected: {decompressed_size}\nActual: {total_written}",
             "LZ11",
         )
+
+
+def decompress_comp(in_fp: BinaryIO, out_fp: BinaryIO) -> None:
+    """Decompress a COMP compressed file using LZ11.
+
+    Args:
+        in_fp:
+            The file handler that points to the COMP compressed file.
+        out_fp:
+            The file handler that points the resulting uncompressed file.
+
+    Raises:
+        DecompressionError:
+            The input file is not a COMP compressed file.
+    """
+    logger.info(
+        "Decompressing LZ11 with COMP header file %s to %s", in_fp.name, out_fp.name
+    )
+
+    if in_fp.read(4) != COMP_LZ11_MAGIC_NUMBER:
+        raise DecompressionError(
+            "The input file is not a COMP compressed file.",
+            "COMP_LZ11",
+        )
+
+    decompress_lz11(in_fp, out_fp)

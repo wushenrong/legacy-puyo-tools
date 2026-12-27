@@ -13,15 +13,14 @@ usage
     :caption: Modding Reference
 
 games
-formats/index
+formats
 ```
 
 ```{toctree}
     :titlesonly:
-    :maxdepth: 2
     :caption: Development Reference
 
-api/index
+api
 
 develop/contributing
 develop/code_of_conduct

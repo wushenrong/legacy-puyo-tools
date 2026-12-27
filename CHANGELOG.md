@@ -16,10 +16,15 @@ lifetime.
 
 - Logging support.
 - Moved COMP decompression out of the CLI into the `lz11` module.
+- `FileFormatEncodeError` and `FileFormatDecodeError` as an exception.
 
 ## Changed
 
 - Rewrite documentation and docstring.
+- Move exceptions into their respective modules.
+- `FMP.encode()` now raises `FileFormatEncodeError`.
+- Change the CLI entry point again.
+- Hide the `base` module from the public as there is no "Base(File)Format".
 - Mark `BitmapGraphics` as a 2D matrix.
 - Fix the `columns` options as a required option for the convert commands.
 

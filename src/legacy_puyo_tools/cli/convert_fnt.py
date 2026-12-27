@@ -4,6 +4,7 @@
 
 """The CLI program to convert a FNT file from Puyo Puyo!! 20th Anniversary."""
 
+import logging
 from pathlib import Path
 
 import cloup
@@ -16,7 +17,10 @@ from legacy_puyo_tools.cli._argopts import (
     padding_option,
     table_options,
 )
+from legacy_puyo_tools.cli._logger import setup_logger
 from legacy_puyo_tools.formats.fnt import Fnt
+
+logger = logging.getLogger("legacy_puyo_tools")
 
 
 @cloup.command()
@@ -38,6 +42,8 @@ def convert_fnt(
     Optionally character graphics can also be extract to an image if available.
     Image format defaults to PNG.
     """
+    setup_logger()
+
     with input_file.open("rb") as ifp:
         fnt = Fnt.decode(ifp)
 
@@ -50,4 +56,6 @@ def convert_fnt(
     if fnt.has_graphics():
         fnt.write_image(columns, padding).save(output_file)
     else:
-        cloup.echo("No graphics found. Not extracting graphics.", err=True)
+        logger.warning(
+            "No character graphics was found in the FNT file. Skipped extracting graphics."
+        )

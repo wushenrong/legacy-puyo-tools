@@ -3,7 +3,7 @@
 #
 # SPDX-License-Identifier: MIT
 
-"""Manzai text conversion tool for older Puyo Puyo games.
+"""Module for supporting the Manzai text (MTX) file format used in older Puyo games.
 
 This module converts mtx files to and from XML for modding Puyo games. Currently
 supports Puyo Puyo 7 and might support Puyo Puyo! 15th Anniversary.
@@ -26,10 +26,10 @@ from typing import BinaryIO
 import attrs
 from lxml import etree
 
-from legacy_puyo_tools.exceptions import FileFormatError
-from legacy_puyo_tools.formats.base import (
+from legacy_puyo_tools.formats import (
     CharacterTable,
     FileFormat,
+    FileFormatDecodeError,
 )
 from legacy_puyo_tools.typing import MtxString
 
@@ -60,7 +60,7 @@ class Mtx(FileFormat):
         mtx_length = int.from_bytes(fp.read(MTX_LENGTH_WORD_SIZE), MTX_ENDIAN)
 
         if fp.seek(0, os.SEEK_END) % mtx_length != 0:
-            raise FileFormatError(
+            raise FileFormatDecodeError(
                 f"The size of the mtx is incorrect.\nExpected: {mtx_length}\nActual: "
                 f"{fp.tell()}"
             )
@@ -86,7 +86,7 @@ class Mtx(FileFormat):
         ):
             offset_word_size = MTX64_OFFSET_WORD_SIZE
         else:
-            raise FileFormatError("The given data is not in a valid mtx format.")
+            raise FileFormatDecodeError("The given data is not in a valid mtx format.")
 
         def read_bytes(word_size: int) -> int:
             return int.from_bytes(fp.read(word_size), MTX_ENDIAN)

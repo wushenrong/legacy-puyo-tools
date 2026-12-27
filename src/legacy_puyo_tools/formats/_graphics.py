@@ -51,7 +51,7 @@ def parse_4bpp_graphic(graphic_data: bytes, graphic_width: int) -> BitmapGraphic
 
 
 def write_4bpp_graphics(fp: BinaryIO, graphics: BitmapGraphic) -> None:
-    logger.debug("Writing character graphics to %s", fp.name)
+    logger.info("Writing character graphics to %s", fp.name)
 
     for row in graphics:
         for col in range(0, row.size, PIXELS_PER_BYTE):
@@ -62,7 +62,7 @@ def write_4bpp_graphics(fp: BinaryIO, graphics: BitmapGraphic) -> None:
 
             fp.write(byte.tobytes())
 
-    logger.debug("Completed writing character graphics to %s", fp.name)
+    logger.info("Completed writing character graphics to %s", fp.name)
 
 
 def _parse_graphics[T: BitmapGraphic](
@@ -103,7 +103,7 @@ def parse_graphics_from_image[T: BitmapGraphic](
     *,
     cast: Callable[[BitmapGraphic], T],
 ) -> list[T]:
-    logger.debug(
+    logger.info(
         "Reading character graphics from image",
         extra={
             "font_height": font_height,
@@ -139,7 +139,7 @@ def write_graphics_to_image(
     width: int,
     padding: int,
 ) -> Image.Image:
-    logger.debug(
+    logger.info(
         "Writing character graphics to image",
         extra={
             "font_height": font_height,
@@ -163,6 +163,6 @@ def write_graphics_to_image(
                 (col * graphic_width, row * graphic_height),
             )
 
-    logger.debug("Completed writing character graphics to image")
+    logger.info("Completed writing character graphics to image")
 
     return image

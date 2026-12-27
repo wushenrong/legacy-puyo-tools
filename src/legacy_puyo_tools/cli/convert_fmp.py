@@ -4,6 +4,7 @@
 
 """The CLI program to convert a FMP file from Puyo Puyo! 15th Anniversary and 7."""
 
+import logging
 from pathlib import Path
 
 import cloup
@@ -15,8 +16,12 @@ from legacy_puyo_tools.cli._argopts import (
     padding_option,
     table_options,
 )
+from legacy_puyo_tools.cli._logger import setup_logger
+from legacy_puyo_tools.formats._base import FileFormatDecodeError
 from legacy_puyo_tools.formats.fmp import Fmp
 from legacy_puyo_tools.typing import FmpFontSize
+
+logger = logging.getLogger("legacy_puyo_tools")
 
 
 @cloup.command()
@@ -36,8 +41,12 @@ def convert_fmp(
 
     Image format defaults to PNG.
     """
-    with input_file.open("rb") as ifp:
-        Fmp.decode(ifp, font_size=font_size).write_image(
-            columns,
-            padding,
-        ).save(output_file)
+    setup_logger()
+
+    try:
+        with input_file.open("rb") as ifp:
+            Fmp.decode(ifp, font_size=font_size).write_image(columns, padding).save(
+                output_file
+            )
+    except FileFormatDecodeError:
+        logger.exception("The file given is not a FMP file")

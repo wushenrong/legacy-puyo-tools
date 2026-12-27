@@ -1,9 +1,8 @@
-# SPDX-FileCopyrightText: 2021 Nick Woronekin
-# SPDX-FileCopyrightText: 2025 Samuel Wu
+# SPDX-FileCopyrightText: 2026 Samuel Wu
 #
 # SPDX-License-Identifier: MIT
 
-"""Custom exceptions used by modules in legacy-puyo-tools."""
+"""Exceptions for the compression module."""
 
 
 class DecompressionError(Exception):
@@ -14,7 +13,3 @@ class DecompressionError(Exception):
         self.message = message
         self.algorithm = algorithm
         super().__init__(message)
-
-
-class FileFormatError(Exception):
-    """The file being decoded does not conform to the implemented file format."""

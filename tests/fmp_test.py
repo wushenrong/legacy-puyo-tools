@@ -17,9 +17,9 @@ from PIL import Image
 from pytest_regressions.file_regression import FileRegressionFixture
 from pytest_regressions.image_regression import ImageRegressionFixture
 
-from legacy_puyo_tools.cli.convert.fmp import convert_fmp
-from legacy_puyo_tools.cli.create.fmp import create_fmp
-from legacy_puyo_tools.exceptions import FileFormatError
+from legacy_puyo_tools.cli.convert_fmp import convert_fmp
+from legacy_puyo_tools.cli.create_fmp import create_fmp
+from legacy_puyo_tools.formats import FileFormatDecodeError
 from legacy_puyo_tools.formats.fmp import Fmp
 
 
@@ -119,5 +119,5 @@ def test_fmp_exceptions(lazy_datadir: Path) -> None:
     ):
         Fmp.read_image(im, font_size=8)
 
-    with pytest.raises(FileFormatError), test_fmp.open(mode="rb") as fp:
+    with pytest.raises(FileFormatDecodeError), test_fmp.open(mode="rb") as fp:
         Fmp.decode(fp, font_size=8)

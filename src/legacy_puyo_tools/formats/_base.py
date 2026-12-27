@@ -50,3 +50,15 @@ class CharacterTable(Protocol):
     def __str__(self) -> str:
         """Return all of the characters in the character table as a string."""
         raise NotImplementedError
+
+
+class FileFormatError(Exception):
+    """The data given does not conform to a file format."""
+
+
+class FileFormatDecodeError(FileFormatError):
+    """The file that is being decoded does not conform to the implemented file format."""
+
+
+class FileFormatEncodeError(FileFormatError):
+    """The format that is being being encoded cannot conform to the implemented file format."""

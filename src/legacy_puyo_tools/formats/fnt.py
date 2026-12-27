@@ -3,9 +3,9 @@
 #
 # SPDX-License-Identifier: MIT
 
-"""Fnt conversion tool for older Puyo games.
+"""Module for supporting the FNT file format used in older Puyo games.
 
-This module supports the encoding and decoding of the fnt format to show characters in
+This module supports the encoding and decoding of the FNT format to show characters in
 Puyo Puyo!! 20th Anniversary.
 """
 
@@ -23,7 +23,11 @@ import attrs
 import numpy as np
 from PIL import Image
 
-from legacy_puyo_tools.exceptions import FileFormatError
+from legacy_puyo_tools.formats import (
+    CharacterTable,
+    FileFormat,
+    FileFormatDecodeError,
+)
 from legacy_puyo_tools.formats._csv import CSV_TABLE_HEADER, get_csv_reader
 from legacy_puyo_tools.formats._graphics import (
     PIXELS_PER_BYTE,
@@ -31,10 +35,6 @@ from legacy_puyo_tools.formats._graphics import (
     parse_graphics_from_image,
     write_4bpp_graphics,
     write_graphics_to_image,
-)
-from legacy_puyo_tools.formats.base import (
-    CharacterTable,
-    FileFormat,
 )
 from legacy_puyo_tools.typing import (
     FntCharacterGraphic,
@@ -81,7 +81,7 @@ class FntCharacter:
 
     graphic: FntCharacterGraphic | None
     """Optional character graphics data, uses the same bitmap format as
-    :py:class:`legacy_puyo_tools.formats.Fmp`."""
+    :py:mod:`legacy_puyo_tools.formats.fmp`."""
 
     width: int = attrs.field(default=0x0, eq=False)
     """Width of the character, only used in the Nintendo DS versions of the games."""
@@ -133,7 +133,7 @@ class Fnt(FileFormat, CharacterTable):
         )
 
         if magic_number != FNT_MAGIC_NUMBER:
-            raise FileFormatError(
+            raise FileFormatDecodeError(
                 "The given magic number shows that the given data is not a FNT file.\n"
                 f"Expected: {FNT_MAGIC_NUMBER}\nActual: {magic_number}"
             )
@@ -159,7 +159,7 @@ class Fnt(FileFormat, CharacterTable):
             if fnt_length != FNT_HEADER_LENGTH + (
                 character_length * (FNT_CHARACTER_ENTRY_FORMAT_LENGTH)
             ):
-                raise FileFormatError(
+                raise FileFormatDecodeError(
                     "The size of the FNT file is incorrect based on the FNT version"
                 )
 
@@ -171,7 +171,7 @@ class Fnt(FileFormat, CharacterTable):
             if fp.seek(0, os.SEEK_END) != FNT_HEADER_LENGTH + FNT_NDS_HEADER_LENGTH + (
                 character_length * (FNT_CHARACTER_ENTRY_FORMAT_LENGTH + graphic_size)
             ):
-                raise FileFormatError(
+                raise FileFormatDecodeError(
                     "The size of the FNT file is incorrect based on the FNT version"
                 )
 

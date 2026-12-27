@@ -55,22 +55,26 @@ Source = "https://github.com/wushenrong/legacy-puyo-tools.git"
 
 [project.scripts]
 # Convert CLI
-convert-fmp = "legacy_puyo_tools.cli.convert.fmp:convert_fmp"
-convert-fnt = "legacy_puyo_tools.cli.convert.fnt:convert_fnt"
-convert-fpd = "legacy_puyo_tools.cli.convert.fpd:convert_fpd"
-convert-mtx = "legacy_puyo_tools.cli.convert.mtx:convert_mtx"
+convert-fmp = "legacy_puyo_tools.cli.convert_fmp:convert_fmp"
+convert-fnt = "legacy_puyo_tools.cli.convert_fnt:convert_fnt"
+convert-fpd = "legacy_puyo_tools.cli.convert_fpd:convert_fpd"
+convert-mtx = "legacy_puyo_tools.cli.convert_mtx:convert_mtx"
 
 # Create CLI
-create-fmp = "legacy_puyo_tools.cli.create.fmp:create_fmp"
-create-fnt = "legacy_puyo_tools.cli.create.fnt:create_fnt"
-create-fpd = "legacy_puyo_tools.cli.create.fpd:create_fpd"
-create-mtx = "legacy_puyo_tools.cli.create.mtx:create_mtx"
+create-fmp = "legacy_puyo_tools.cli.create_fmp:create_fmp"
+create-fnt = "legacy_puyo_tools.cli.create_fnt:create_fnt"
+create-fpd = "legacy_puyo_tools.cli.create_fpd:create_fpd"
+create-mtx = "legacy_puyo_tools.cli.create_mtx:create_mtx"
+
+# Compression CLI
+decompress = "legacy_puyo_tools.cli.decompress:app"
 
 
 [dependency-groups]
 dev = [
   "pre-commit>=4.7",
   "pre-commit-uv>=4.4",
+  "pyright>=1.1.414",
   "reuse>=5",
   "ruff>=0.17",
   "tox>=4.31",
@@ -87,9 +91,10 @@ test = [
   "pytest-datadir>=1.8",
   "pytest-regressions[image]>=3",
 ]
-type = [ "pyright>=1.1.414", "types-lxml>=2025.3", { include-group = "test" } ]
+type = [ "pyrefly>=1.5.3", "types-lxml>=2025.3", { include-group = "test" } ]
 docs = [
   "furo>=2025.12.19",
+  "matplotlib>=3.11.2",
   "myst-parser>=5.2.1",
   "sphinx>=9.1",
   "sphinx-autobuild>=2025.8.25",
@@ -154,7 +159,14 @@ separate_root_table = "\n\n"
 expand_tables = [ "project", "tool.ruff", "tool.sphinx-pyproject", "tool.tox" ]
 
 
+[tool.pyrefly]
+project-includes = [ "src", "tests" ]
+infer-with-first-use = false
+preset = "strict"
+
+
 [tool.pyright]
+typeCheckingMode = "strict"
 include = [ "src", "tests" ]
 
 
@@ -221,7 +233,7 @@ runner = "uv-venv-lock-runner"
 description = "Run type checker"
 base_python = "3.13"
 dependency_groups = [ "type" ]
-commands = [ [ "pyright", "src", "tests" ] ]
+commands = [ [ "pyrefly", "check" ] ]
 
 [tool.tox.env_run_base]
 runner = "uv-venv-lock-runner"

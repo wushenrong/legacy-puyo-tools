@@ -7,8 +7,8 @@ Below are the formats that are used by the older Puyo Puyo games.
 
 ```{toctree}
   :maxdepth: 1
-fmp
-fnt
-fpd
-mtx
+formats/fmp
+formats/fnt
+formats/fpd
+formats/mtx
 ```

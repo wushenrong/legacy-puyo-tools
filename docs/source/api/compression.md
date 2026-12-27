@@ -1,17 +1,14 @@
 # Compression
 
 ```{eval-rst}
-.. currentmodule:: legacy_puyo_tools.compression
-
 .. automodule:: legacy_puyo_tools.compression
-
-.. autosummary::
-    lz11
+    :members:
 ```
 
-## LZ11
+## Submodules
 
-```{eval-rst}
-.. automodule:: legacy_puyo_tools.compression.lz11
-    :members:
+```{toctree}
+    :titlesonly:
+
+compression/lz11
 ```

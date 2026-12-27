@@ -4,9 +4,11 @@
 
 """The CLI program to create a FMP file used by Puyo Puyo! 15th Anniversary and 7."""
 
+import logging
 from pathlib import Path
 
 import cloup
+import PIL
 from PIL import Image
 
 from legacy_puyo_tools.cli._argopts import (
@@ -15,8 +17,11 @@ from legacy_puyo_tools.cli._argopts import (
     output_argument,
     padding_option,
 )
+from legacy_puyo_tools.cli._logger import setup_logger
 from legacy_puyo_tools.formats.fmp import Fmp
 from legacy_puyo_tools.typing import FmpFontSize
+
+logger = logging.getLogger("legacy_puyo_tools")
 
 
 @cloup.command()
@@ -32,8 +37,13 @@ def create_fmp(
     padding: int,
 ) -> None:
     """Create a FMP file from an image."""
-    with (
-        Image.open(input_file) as im,
-        output_file.open("wb") as ofp,
-    ):
-        Fmp.read_image(im, font_size=font_size, padding=padding).encode(ofp)
+    setup_logger()
+
+    try:
+        with (
+            Image.open(input_file) as im,
+            output_file.open("wb") as ofp,
+        ):
+            Fmp.read_image(im, font_size=font_size, padding=padding).encode(ofp)
+    except PIL.UnidentifiedImageError:
+        logger.exception("The file given is not an image")

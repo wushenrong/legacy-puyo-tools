@@ -5,8 +5,7 @@ This documentation list all public classes and functions for the CLI.
 ```{toctree}
     :maxdepth: 2
 
-typing
-compression
-formats
-exceptions
+api/compression
+api/formats
+api/typing
 ```

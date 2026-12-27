@@ -2,9 +2,9 @@
 #
 # SPDX-License-Identifier: MIT
 
-"""Fmp conversion tool for older Puyo games.
+"""Module for supporting the Fmp file format used in older Puyo games.
 
-This module supports the encoding and decoding of the FMP file format in tandem with the
+This module supports the encoding and decoding of the Fmp file format in tandem with the
 FPD file format to show characters in Puyo Puyo! 15th Anniversary and Puyo Puyo 7.
 """
 
@@ -18,7 +18,7 @@ from typing import BinaryIO
 import attrs
 from PIL import Image
 
-from legacy_puyo_tools.exceptions import FileFormatError
+from legacy_puyo_tools.formats import FileFormat, FileFormatDecodeError
 from legacy_puyo_tools.formats._graphics import (
     PIXELS_PER_BYTE,
     parse_4bpp_graphic,
@@ -26,7 +26,6 @@ from legacy_puyo_tools.formats._graphics import (
     write_4bpp_graphics,
     write_graphics_to_image,
 )
-from legacy_puyo_tools.formats.base import FileFormat
 from legacy_puyo_tools.typing import FmpCharacterGraphic, FmpFontSize
 
 logger = logging.getLogger("legacy_puyo_tools.formats")
@@ -37,7 +36,7 @@ class Fmp(FileFormat):
     """The FMP file format.
 
     FMP is a file format that stores the graphical data of characters that are
-    listed in the :py:class:`legacy_puyo_tools.formats.Fpd` format.
+    listed in the :py:mod:`legacy_puyo_tools.formats.fpd` format.
     """
 
     font: list[FmpCharacterGraphic]
@@ -58,12 +57,12 @@ class Fmp(FileFormat):
                 The size of the character graphics in pixels.
 
         Returns:
-            A FMP character graphics table.
+            A FP character graphics table.
 
         Raises:
             io.UnsupportedOperation:
                 The file handler does not support seek operations.
-            FileFormatError:
+            FileFormatDecodeError:
                 The size of the FMP is not correct for the given font size.
         """
         logger.info("Decoding FMP file: %s", fp.name, extra={"font_size": font_size})
@@ -79,7 +78,7 @@ class Fmp(FileFormat):
         graphic_size = graphic_width**2 * 2
 
         if fp.seek(0, os.SEEK_END) % graphic_size != 0:
-            raise FileFormatError(
+            raise FileFormatDecodeError(
                 "The size of the FMP is incorrect for the given font size."
             )
 
@@ -100,8 +99,8 @@ class Fmp(FileFormat):
         """Encode the FMP format to a file-like object.
 
         Arguments:
-            fp: The file-like object in binary mode pointing to a file that will
-            contain the FMP character table.
+            fp: The file-like object in binary mode pointing to a file that will contain
+                the FMP character table.
         """
         logger.info("Encoding FMP character table to %s", fp.name)
 

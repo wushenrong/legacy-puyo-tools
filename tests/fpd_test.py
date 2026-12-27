@@ -14,9 +14,9 @@ import pytest
 from click.testing import CliRunner
 from pytest_regressions.file_regression import FileRegressionFixture
 
-from legacy_puyo_tools.cli.convert.fpd import convert_fpd
-from legacy_puyo_tools.cli.create.fpd import create_fpd
-from legacy_puyo_tools.exceptions import FileFormatError
+from legacy_puyo_tools.cli.convert_fpd import convert_fpd
+from legacy_puyo_tools.cli.create_fpd import create_fpd
+from legacy_puyo_tools.formats import FileFormatDecodeError, FileFormatEncodeError
 from legacy_puyo_tools.formats.fpd import Fpd
 
 
@@ -89,19 +89,19 @@ def test_fpd_exceptions(lazy_datadir: Path) -> None:
     surrogate_csv = lazy_datadir / "originals" / "surrogate.csv"
     surrogate_fpd = lazy_datadir / "originals" / "surrogate.fpd"
 
-    with invalid_fpd.open("rb") as fpd_fp, pytest.raises(FileFormatError):
+    with invalid_fpd.open("rb") as fpd_fp, pytest.raises(FileFormatDecodeError):
         Fpd.decode(fpd_fp)
 
     with (
         invalid_csv.open("r", encoding="utf-8", newline="") as invalid_csv_fp,
-        pytest.raises(FileFormatError),
+        pytest.raises(FileFormatDecodeError),
     ):
         Fpd.read_csv(invalid_csv_fp)
 
     with (
         surrogate_csv.open("r", encoding="utf-8", newline="") as surrogate_csv_fp,
         surrogate_fpd.open("wb") as surrogate_fpd_fp,
-        pytest.raises(FileFormatError) as exc_info,
+        pytest.raises(FileFormatEncodeError) as exc_info,
     ):
         Fpd.read_csv(surrogate_csv_fp).encode(surrogate_fpd_fp)
 

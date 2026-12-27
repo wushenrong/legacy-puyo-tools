@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: MIT
 
-"""Fpd conversion tool for older Puyo games.
+"""Module for supporting the FPD file format used in older Puyo games.
 
 This module supports the encoding and decoding of the FPD file format used by Puyo Puyo!
 15th Anniversary and Puyo Puyo 7.
@@ -19,12 +19,13 @@ from typing import BinaryIO, TextIO
 import attrs
 from bidict import OrderedBidict
 
-from legacy_puyo_tools.exceptions import FileFormatError
-from legacy_puyo_tools.formats._csv import CSV_TABLE_HEADER, get_csv_reader
-from legacy_puyo_tools.formats.base import (
+from legacy_puyo_tools.formats import (
     CharacterTable,
     FileFormat,
+    FileFormatDecodeError,
+    FileFormatEncodeError,
 )
+from legacy_puyo_tools.formats._csv import CSV_TABLE_HEADER, get_csv_reader
 
 FPD_CHARACTER_ENTRY_FORMAT = "<HB"
 """The format of a FPD character entry. Two bytes for the character's Unicode code point
@@ -120,7 +121,7 @@ class Fpd(FileFormat, CharacterTable):
             A FPD character table.
 
         Raises:
-            FileFormatError:
+            FileFormatDecodeError:
                 The given FPD file contains entries that does not conform to the FPD
                 file format.
         """
@@ -131,7 +132,7 @@ class Fpd(FileFormat, CharacterTable):
         try:
             fpd_characters = struct.iter_unpack(FPD_CHARACTER_ENTRY_FORMAT, fp.read())
         except struct.error as e:
-            raise FileFormatError(
+            raise FileFormatDecodeError(
                 "The given FPD file contains entries that does not conform to the FPD "
                 "file format."
             ) from e
@@ -160,7 +161,7 @@ class Fpd(FileFormat, CharacterTable):
                 contain the FMP data.
 
         Raises:
-            FileFormatError:
+            FileFormatEncodeError:
                 A character in the FPD file cannot be encoded to a FPD character entry
                 because the character is not in the BMP (``U+0000`` to ``U+D7FF``).
         """
@@ -173,7 +174,7 @@ class Fpd(FileFormat, CharacterTable):
             try:
                 fp.write(character.encode())
             except UnicodeEncodeError as e:
-                raise FileFormatError(
+                raise FileFormatEncodeError(
                     f"Character '{character}' cannot be encoded to FPD"
                 ) from e
 

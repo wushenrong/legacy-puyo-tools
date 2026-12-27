@@ -17,6 +17,8 @@ def test_unseekable_streams() -> None:
     """Test rejecting streams that are not seekable."""
 
     class NonSeekableStream(io.BytesIO):
+        name = "DummyNonSeekableStream"
+
         @override
         def seekable(self) -> bool:
             return False
