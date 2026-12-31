@@ -17,8 +17,8 @@ from PIL import Image
 from pytest_regressions.file_regression import FileRegressionFixture
 from pytest_regressions.image_regression import ImageRegressionFixture
 
-from legacy_puyo_tools.cli.convert_fmp import convert_fmp
-from legacy_puyo_tools.cli.create_fmp import create_fmp
+from legacy_puyo_tools.cli.convert import convert_fmp
+from legacy_puyo_tools.cli.create import create_fmp
 from legacy_puyo_tools.formats import FileFormatDecodeError
 from legacy_puyo_tools.formats.fmp import Fmp
 

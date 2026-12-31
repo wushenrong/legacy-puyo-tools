@@ -52,6 +52,7 @@ class Mtx(FileFormat):
 
     @classmethod
     def decode(cls, fp: BinaryIO) -> Mtx:
+        # TODO: Rewrite decoder
         if not fp.seekable():
             raise io.UnsupportedOperation(
                 "Unable to perform seek operations on the file handler."
@@ -158,6 +159,7 @@ class Mtx(FileFormat):
                 write_bytes(character, MTX_CHARACTER_WORD_SIZE)
 
     def write_xml(self, font: CharacterTable) -> bytes:
+        # TODO: Rewrite XML builder
         root = etree.Element("mtx")
         sheet = etree.SubElement(root, "sheet")
 

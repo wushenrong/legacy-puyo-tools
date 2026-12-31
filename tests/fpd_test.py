@@ -14,8 +14,8 @@ import pytest
 from click.testing import CliRunner
 from pytest_regressions.file_regression import FileRegressionFixture
 
-from legacy_puyo_tools.cli.convert_fpd import convert_fpd
-from legacy_puyo_tools.cli.create_fpd import create_fpd
+from legacy_puyo_tools.cli.convert import convert_fpd
+from legacy_puyo_tools.cli.create import create_fpd
 from legacy_puyo_tools.formats import FileFormatDecodeError, FileFormatEncodeError
 from legacy_puyo_tools.formats.fpd import Fpd
 
