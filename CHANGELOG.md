@@ -20,6 +20,7 @@ lifetime.
 
 ## Changed
 
+- Revert splitting app commands into their own CLI programs.
 - Rewrite documentation and docstring.
 - Move exceptions into their respective modules.
 - `FMP.encode()` now raises `FileFormatEncodeError`.

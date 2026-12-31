@@ -26,7 +26,7 @@ def app() -> None:
     """A tool to decompress files used by the Nintendo DS and 3DS."""
 
 
-@app.command(name="lz11")
+@app.command("lz11")
 @input_argument("Path to a LZ11 compressed file.")
 @output_argument("Output file. Defaults to ")
 @cloup.option("comp", help="Decompress a LZ11 file with a COMP header.", is_flag=True)
@@ -49,3 +49,7 @@ def decompress_lz11(input_file: Path, output_file: Path, comp: bool) -> None:
             logger.exception(
                 "Unable to perform file operations on LZ11 compressed file"
             )
+
+
+if __name__ == "__main__":
+    app()
